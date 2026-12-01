@@ -16,8 +16,8 @@ Contact for personal data requests: **admin@tokenbel.info**. Requests are accept
 
 ## Applicable Law
 
-- Law of the Republic of Belarus No. 99-Z of 07.05.2021 "On Personal Data Protection" (as amended).
-- For data subjects in the European Economic Area (EEA), Regulation (EU) 2016/679 (GDPR) additionally applies to the extent of Article 3(2) — offering services to persons in the EEA or monitoring their behaviour.
+- The primary applicable law is the Law of the Republic of Belarus No. 99-Z of 07.05.2021 "On Personal Data Protection" (as amended).
+- The requirements of Regulation (EU) 2016/679 (GDPR) are applied to all users voluntarily, as a quality benchmark: data subject rights, response periods, security measures and legal bases comply with the GDPR regardless of the user's location.
 
 ## Purposes and Legal Bases of Processing
 
@@ -73,7 +73,7 @@ You can change or withdraw your choice at any time via the "Cookie settings" but
 
 ## Age Restrictions
 
-The service is not intended for persons under 16. Personal data of persons under 14 is processed only with the consent of a legal representative; for persons aged 14 to 18, in cases provided for by the legislation of the Republic of Belarus, additional consent of a legal representative is required. For EEA users, the age of independent consent is 16 (Art. 8 GDPR).
+The service is not intended for persons under 16. Personal data of persons under 14 is processed only with the consent of a legal representative; for persons aged 14 to 18, in cases provided for by the legislation of the Republic of Belarus, additional consent of a legal representative is required.
 
 ## Data Subject Rights
 
