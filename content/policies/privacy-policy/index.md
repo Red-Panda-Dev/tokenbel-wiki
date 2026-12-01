@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 description: "Privacy Policy TokenBel: обработка и защита персональных данных, права пользователей и правила работы сервиса с информацией."
 date: 2025-12-06
-lastmod: 2025-12-06
+lastmod: 2026-11-30
 tags:
   - "конфиденциальность"
   - "персональные данные"
@@ -33,6 +33,7 @@ Contact for personal data inquiries: <admin@tokenbel.info>.
 - Account data: until account is deleted or processing goals are achieved.
 - Communication: up to 12 months after resolution, or longer if required by law.
 - Cookies: session cookies - until browser session ends; persistent cookies - up to 12 months or until consent is withdrawn.
+- Consent records (cookie banner choices): up to 12 months (acceptance) or 6 months (refusal), after which the banner asks again.
 - Technical logs: retained for 30 days unless otherwise required by law or necessary for incident response.
 
 Data is deleted or anonymized after retention periods expire.
@@ -45,14 +46,15 @@ Third-party services may receive technical data (IP address, cookies, events) ac
 
 ## Third-Party Services
 
-- Google Analytics: analytics. Policy: [https://policies.google.com](https://policies.google.com)
-- Yandex Metrica: analytics. Policy: [https://yandex.by/legal/confidential](https://yandex.by/legal/confidential/)
+- Google Analytics 4 (via Google tag and Google Tag Manager): analytics. Policy: [https://policies.google.com](https://policies.google.com)
+- Google Ads / DoubleClick (via Google Tag Manager): advertising and measurement of advertising effectiveness. Policy: [https://policies.google.com](https://policies.google.com)
+- Umami (cloud.umami.is): analytics; does not set cookies. Policy: [https://umami.is/privacy](https://umami.is/privacy)
 
 > TokenBel does not share account data with these services.
 
 ## Cookies and Consent Management
 
-We use essential and analytical cookies. You can manage consent via browser settings. Declining analytics cookies does not impair core functionality.
+We use essential, analytical and advertising cookies. Analytical and advertising tools are loaded only after your consent in the cookie banner. You can change or withdraw your choice at any time via the «Cookie settings» button in the site footer or via your browser settings. Your choice is stored for up to 12 months (acceptance) or 6 months (refusal). Declining analytical and advertising cookies does not impair core functionality.
 
 ## Age Restrictions
 
@@ -80,7 +82,7 @@ TokenBel does not make decisions with legal effect solely based on automated per
 
 ## Policy Updates
 
-Effective date: **December 06, 2025**.
+Effective date: **November 30, 2026**.
 
 Updates are published on this page. We may notify users of significant changes via the service interface or email. Continued use implies agreement with the updated version.
 
