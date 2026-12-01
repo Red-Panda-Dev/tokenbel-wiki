@@ -81,7 +81,7 @@ You may request access to your data, rectification, erasure, restriction of proc
 
 You can delete your account and all associated data yourself — [instructions](/guides/rukovodstvo-polzovatelia/licnyi-kabinet/ "Личный кабинет").
 
-You may also lodge a complaint with the competent authority: in the Republic of Belarus — the National Center for Personal Data Protection ([cpd.by](https://cpd.by/)); in the EEA — the supervisory authority of your country of residence, in particular for the Netherlands — Autoriteit Persoonsgegevens ([autoriteitpersoonsgegevens.nl](https://autoriteitpersoonsgegevens.nl/)).
+You may also lodge a complaint with the competent authority: in the Republic of Belarus — the National Center for Personal Data Protection ([cpd.by](https://cpd.by/)); in the EEA — the supervisory authority of your country of residence.
 
 ## Security Measures
 
