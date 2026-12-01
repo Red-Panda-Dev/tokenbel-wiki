@@ -1,8 +1,8 @@
 ---
 title: "Privacy Policy"
-description: "Privacy Policy TokenBel: обработка и защита персональных данных, права пользователей и правила работы сервиса с информацией."
+description: "Privacy Policy TokenBel: обработка и защита персональных данных, права пользователей и правовая база работы сервиса с информацией."
 date: 2025-12-06
-lastmod: 2026-11-30
+lastmod: 2026-12-01
 tags:
   - "конфиденциальность"
   - "персональные данные"
@@ -10,67 +10,82 @@ tags:
 
 ## Personal Data Controller
 
-The personal data controller is [TokenBel](https://tokenbel.info/).
+The controller is **TokenBel**, the [tokenbel.info](https://tokenbel.info/) service.
 
-Contact for personal data inquiries: <admin@tokenbel.info>.
+Contact for personal data requests: **admin@tokenbel.info**. Requests are accepted in English or Russian.
 
-## Purposes and Legal Basis of Processing
+## Applicable Law
 
-- Registration and authentication: creating and managing accounts, sign-in via Google, Yandex, Microsoft, Telegram. Legal basis: contract performance.
-- Handling requests and communication: replies to emails, service notifications. Legal basis: user consent and/or agreement.
-- Analytics and service improvement: collecting anonymized metrics to enhance functionality. Legal basis: consent for cookies/identifiers.
-- Security and abuse prevention: monitoring activity, resolving incidents, blocking malicious behavior. Legal basis: legitimate interest.
-- Legal compliance: record-keeping and storage as required by law. Legal basis: legal obligation.
+- Law of the Republic of Belarus No. 99-Z of 07.05.2021 "On Personal Data Protection" (as amended).
+- For data subjects in the European Economic Area (EEA), Regulation (EU) 2016/679 (GDPR) additionally applies to the extent of Article 3(2) — offering services to persons in the EEA or monitoring their behaviour.
 
-## Types of Data Processed
+## Purposes and Legal Bases of Processing
 
-- Account data: email address, username (via Google, Yandex, Microsoft login). Passwords of external services are not accessible to TokenBel.
-- Technical data: IP address, user agent, cookies, request parameters, access time.
-- Communication: information provided in emails sent to TokenBel.
+- Registration and authentication (sign-in via Google, Yandex, Microsoft, Telegram; linking a Telegram account via the @tokenbel_bot bot): creating and managing an account. Legal basis: contract performance (Art. 6(1)(b) GDPR).
+- Portfolio management: data on securities, transactions, payouts and other information entered by the user. Legal basis: contract performance.
+- Handling requests and notifications (email replies, service and informational messages via Telegram). Legal basis: consent and/or contract performance.
+- Analytics and advertising (Google Analytics 4, Google Ads, Umami): collection of anonymized metrics and ad display. Legal basis: consent given in the cookie banner (Art. 6(1)(a) GDPR).
+- Security and abuse prevention: monitoring, incident investigation, blocking malicious activity. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).
+- Legal compliance: record-keeping where required by law. Legal basis: legal obligation (Art. 6(1)(c) GDPR).
 
-## Data Retention
+## Categories of Data Processed
 
-- Account data: until account is deleted or processing goals are achieved.
-- Communication: up to 12 months after resolution, or longer if required by law.
-- Cookies: session cookies - until browser session ends; persistent cookies - up to 12 months or until consent is withdrawn.
-- Consent records (cookie banner choices): up to 12 months (acceptance) or 6 months (refusal), after which the banner asks again.
-- Technical logs: retained for 30 days unless otherwise required by law or necessary for incident response.
+- Account data: email address, username, unique identifier of the authentication provider (Google, Yandex, Microsoft), Telegram ID and username when the account is linked. Passwords of third-party services are not accessible to TokenBel and are not stored.
+- Portfolio data: information about securities, transactions, payouts and other data entered by the user.
+- Technical data: IP address, user agent, cookies, request parameters, access date and time.
+- Communications: content of messages sent to admin@tokenbel.info or via the Telegram bot.
 
-Data is deleted or anonymized after retention periods expire.
+## Retention Periods
 
-## Data Transfer and Storage
+- Account and portfolio data: until the user deletes the account.
+- Communications: up to 12 months after the request is resolved, unless a different period is required by law.
+- Cookies: session cookies — until the browser session ends; persistent cookies — up to 12 months or until consent is withdrawn.
+- Cookie-banner consent records: up to 12 months (acceptance) or 6 months (refusal), after which the choice is asked again.
+- Technical logs: 30 days, unless a different period is required by law or needed for incident investigation.
 
-Data is stored on virtual servers located in the **Netherlands** and transmitted via secure protocols.
+After the retention periods expire, data is deleted or anonymized.
 
-Third-party services may receive technical data (IP address, cookies, events) across borders when adequate protection is provided by law or with user consent.
+## Storage and International Transfers
 
-## Third-Party Services
+Primary storage is on virtual servers located in the **Netherlands** (EEA). Data is transmitted over encrypted protocols (TLS).
 
-- Google Analytics 4 (via Google tag and Google Tag Manager): analytics. Policy: [https://policies.google.com](https://policies.google.com)
-- Google Ads / DoubleClick (via Google Tag Manager): advertising and measurement of advertising effectiveness. Policy: [https://policies.google.com](https://policies.google.com)
-- Umami (cloud.umami.is): analytics; does not set cookies. Policy: [https://umami.is/privacy](https://umami.is/privacy)
+Transfers to third countries are made only with appropriate safeguards: for providers in the USA (Google, Microsoft) — under the EU–US Data Privacy Framework adequacy decision and/or standard contractual clauses (Art. 46 GDPR); in other cases — subject to an assessment under Chapter V GDPR and Article 12 of Belarus Law No. 99-Z.
 
-> TokenBel does not share account data with these services.
+When signing in via a third-party authentication provider (Google, Yandex, Microsoft, Telegram), the data required for authentication is transferred to that provider; its further processing is governed by the provider's own policy.
+
+## Third-Party Services and Processors
+
+- Hosting provider: virtual servers in the Netherlands.
+- Cloudflare (DNS, CDN, WAF, bot protection): IP address and technical security cookies. Policy: [https://www.cloudflare.com/privacypolicy/](https://www.cloudflare.com/privacypolicy/)
+- Google (authentication; Google Analytics 4 and Google Ads via Google tag and Google Tag Manager — after consent): [https://policies.google.com/privacy](https://policies.google.com/privacy)
+- Microsoft (authentication): [https://privacy.microsoft.com/privacystatement](https://privacy.microsoft.com/privacystatement)
+- Yandex (authentication): [https://yandex.ru/legal/confidential/](https://yandex.ru/legal/confidential/)
+- Telegram (bot @tokenbel_bot, authentication, notifications): [https://telegram.org/privacy](https://telegram.org/privacy)
+- Umami (cloud.umami.is; analytics, sets no cookies — after consent): [https://umami.is/privacy](https://umami.is/privacy)
+
+Account data is not shared with these services, except where necessary to sign in via the relevant authentication provider.
 
 ## Cookies and Consent Management
 
-We use essential, analytical and advertising cookies. Analytical and advertising tools are loaded only after your consent in the cookie banner. You can change or withdraw your choice at any time via the «Cookie settings» button in the site footer or via your browser settings. Your choice is stored for up to 12 months (acceptance) or 6 months (refusal). Declining analytical and advertising cookies does not impair core functionality.
+We use strictly necessary, analytical and advertising cookies. Strictly necessary cookies (session, security) do not require consent. Analytical and advertising tools are loaded only after your consent in the cookie banner.
+
+You can change or withdraw your choice at any time via the "Cookie settings" button in the site footer or via your browser settings. The choice is stored for up to 12 months (acceptance) or 6 months (refusal). Declining analytical and advertising cookies does not impair core functionality.
 
 ## Age Restrictions
 
-This service is not intended for children. Minors may only use it with parental or guardian consent, if required by law.
+The service is not intended for persons under 16. Personal data of persons under 14 is processed only with the consent of a legal representative; for persons aged 14 to 18, in cases provided for by the legislation of the Republic of Belarus, additional consent of a legal representative is required. For EEA users, the age of independent consent is 16 (Art. 8 GDPR).
 
-## User Rights
+## Data Subject Rights
 
-You may request access, correction, deletion, processing restriction, withdrawal of consent, and information about data disclosure. Submit requests to <admin@tokenbel.info>.
+You may request access to your data, rectification, erasure, restriction of processing, data portability (Art. 20 GDPR), object to processing (Art. 21 GDPR), withdraw consent at any time, and receive information about disclosures to third parties. Send requests to **admin@tokenbel.info**; a response is provided within the period established by applicable law (under the GDPR, as a rule, within one month).
 
-You can delete your account and all associated data yourself – [instructions](/guides/rukovodstvo-polzovatelia/licnyi-kabinet/ "Личный кабинет").
+You can delete your account and all associated data yourself — [instructions](/guides/rukovodstvo-polzovatelia/licnyi-kabinet/ "Личный кабинет").
 
-You may also submit a complaint to the authorized data protection authority. Contact details are available via official resources or upon request.
+You may also lodge a complaint with the competent authority: in the Republic of Belarus — the National Center for Personal Data Protection ([cpd.by](https://cpd.by/)); in the EEA — the supervisory authority of your country of residence, in particular for the Netherlands — Autoriteit Persoonsgegevens ([autoriteitpersoonsgegevens.nl](https://autoriteitpersoonsgegevens.nl/)).
 
 ## Security Measures
 
-We apply technical and organizational measures such as encryption, access control, logging, backups, data minimization, and regular software updates.
+Technical and organizational measures are applied: encryption in transit, access control, logging, backups, data minimization, regular software updates.
 
 ## Special Categories of Data
 
@@ -78,12 +93,10 @@ TokenBel does not process special categories of personal data (biometric, medica
 
 ## Automated Decisions
 
-TokenBel does not make decisions with legal effect solely based on automated personal data processing.
+TokenBel does not make decisions with legal effect for the user solely based on automated processing of personal data.
 
 ## Policy Updates
 
-Effective date: **November 30, 2026**.
+Effective date: **December 1, 2026**.
 
-Updates are published on this page. We may notify users of significant changes via the service interface or email. Continued use implies agreement with the updated version.
-
-> We do not sell personal data.
+Updates are published on this page. Users are notified of significant changes via the service interface or by email. Continued use of the service after the changes are published constitutes acknowledgment of the updated version.
