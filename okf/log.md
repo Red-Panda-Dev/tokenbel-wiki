@@ -1,5 +1,9 @@
 # Knowledge Bundle Update Log
 
+## 2026-12-01
+
+* Updated the Hugo pin to 0.171.0 for both the [Docker build](build-system/makefile.md) and the [native build](build-system/build-script.md).
+
 ## 2026-11-25
 
 * **Migration**: Replaced CDN-hosted Mermaid.js with [locally bundled Pele 1.13.0](../assets/js/diagrams.js) for HTML diagrams. Articles and Markdown output retain their original `mermaid` fences. The [browser check](../tests/check_diagrams.py) verified all 18 diagrams on 7 pages, including node and branch labels, at 320 and 1280 px.
