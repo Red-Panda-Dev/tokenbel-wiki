@@ -29,7 +29,7 @@ Russian-language static knowledge base for TokenBel, built with Hugo and deploye
 
 ## Repository Roots
 
-- Repository root: `/home/homer/Documents/Prog/RedPandaDev/tokenbel-wiki`
+- Repository root: the `tokenbel-wiki` checkout (all paths below are relative to it)
 - Canonical URL: `https://wiki.tokenbel.info/`
 - Content root: `content/`
 - Layouts root: `layouts/`
