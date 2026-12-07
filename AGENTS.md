@@ -23,7 +23,7 @@ assets/                Hugo собирает assets/js/diagrams.js с pinned Pel
 scripts/               Зарезервировано (пусто; сборка — через Makefile/build.sh, а не скрипты здесь)
 docs/                  Документация развёртывания (deployment.md)
 tools/                 Изолированный Python CLI wiki-media (публикация изображений в Cloudflare R2)
-.agents/skills/        Проектные скиллы агентов (digest-to-news: новость из дайджеста)
+.agents/skills/        Проектные скиллы агентов (digest-to-news: новость из дайджеста; dataset-to-market-report: статья статистики рынка токенов из датасета)
 hugo.yaml              Конфигурация сайта (язык ru, секции меню, taxonomies)
 Makefile               Локальная Docker-обёртка над Hugo
 build.sh               Pinned-сборка для Cloudflare (только Linux x86_64)
@@ -50,6 +50,7 @@ worker.js             Единственный runtime-скрипт Worker: Acce
 - Правки UI, визуального стиля, дизайн-системы → `DESIGN.md` (визуальный контракт, цветовая палитра, типографика)
 - Правки контента, front matter, структуры разделов → `content/AGENTS.md`
 - Новость из дайджеста (путь к md-файлу) → `.agents/skills/digest-to-news/SKILL.md`
+- Месячная «Статистика рынка токенов за MM.YYYY» из JSON-датасета за месяц (путь к файлу; строится скиллом `token-market-dataset`) → `.agents/skills/dataset-to-market-report/SKILL.md`
 - Правки шаблонов, SEO-мета, иконок, CSS-подключения → `layouts/AGENTS.md`
 - Правки media-publisher CLI `wiki-media` (Python, R2) → `tools/wiki-media/AGENTS.md`
 - Развёртывание, staging, rollback, pinned-инструменты → `docs/deployment.md`
@@ -61,7 +62,7 @@ worker.js             Единственный runtime-скрипт Worker: Acce
 - Одноразовая миграция BookStack создаёт чистый Hugo content без `url`, `aliases`, legacy-адресов и BookStack metadata в `content/`. Связи с исходными страницами хранятся только в gitignored migration artifacts; изображения используют абсолютные CDN URL `https://cdn-wiki.tokenbel.info/wiki/assets/...`.
 - Не добавляйте внешние Hugo-темы и Sass-зависимости.
 - Для новых изображений не используйте article bundles: положите файл в gitignored `.wiki-media/inbox/`, добавьте image-only marker `upload:<inbox-relative-path>` и опубликуйте через `wiki-media`. CLI находится в `tools/wiki-media/`, публикует immutable R2 objects и не выполняет Git commit; старые `https://cdn-wiki.tokenbel.info/wiki/assets/...` не переписываются.
-- Визуальный reference — основной TokenBel: `../tbel/src/tbel/static/css/input.css`, `../tbel/src/tbel/templates/base.html`, `../tbel/src/tbel/templates/elements/header.html`. Не переносите dashboard-компоненты, AlpineJS или аналитику.
+- Визуальный reference — основной сайт TokenBel (`https://tokenbel.info/`): его стили, базовый шаблон и шапка. Локальные пути к другим репозиториям в этот публичный репозиторий не записываются. Не переносите dashboard-компоненты, AlpineJS или аналитику.
 - Для уникального layout используйте Tailwind utilities; для повторяющихся wiki-компонентов — стабильные semantic classes через `@apply` в `static/css/input.css`. Не формируйте Tailwind class names динамически.
 - После изменения `input.css` или Tailwind classes в шаблонах запустите `make css-build` и закоммитьте оба output-файла.
 - Не правьте `public/` — это результат сборки.
