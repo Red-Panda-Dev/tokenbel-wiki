@@ -1,8 +1,6 @@
 import contextlib
-import copy
 import io
 import unittest
-from datetime import datetime
 from pathlib import Path
 
 import facts  # noqa: E402
@@ -123,12 +121,8 @@ class RankingTest(unittest.TestCase):
 
 
 class DatesTest(unittest.TestCase):
-    def test_lastmod_never_before_date(self):
-        data = copy.deepcopy(real())
-        date, lastmod = facts.suggested_dates(data, datetime(2026, 11, 15, tzinfo=facts.MINSK))
-        self.assertEqual((date, lastmod), ("2026-12-01", "2026-12-01"))
-        _, lastmod = facts.suggested_dates(data, datetime(2026, 12, 7, tzinfo=facts.MINSK))
-        self.assertEqual(lastmod, "2026-12-07")
+    def test_lastmod_equals_date(self):
+        self.assertEqual(facts.suggested_dates(real()), ("2026-12-01", "2026-12-01"))
 
 
 class CliTest(unittest.TestCase):

@@ -18,7 +18,6 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass, field
-from datetime import date as Date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -237,12 +236,8 @@ def check_meta(meta: dict[str, Any], data: dict[str, Any], report: Report) -> No
         report.error(f"description must name the month: «{names['nominative']} {period['year']}»")
     if meta.get("date") != period["end_exclusive"]:
         report.error(f'date must be "{period["end_exclusive"]}" (first day after the month)')
-    lastmod = meta.get("lastmod", "")
-    try:
-        if Date.fromisoformat(lastmod) < Date.fromisoformat(period["end_exclusive"]):
-            report.error("lastmod must not be earlier than date")
-    except ValueError:
-        report.error(f"lastmod is not an ISO date: {lastmod!r}")
+    if meta.get("lastmod") != period["end_exclusive"]:
+        report.error(f'lastmod must be "{period["end_exclusive"]}", equal to date')
     if meta.get("draft") != "false":
         report.error("draft must be false")
     if tuple(meta.get("tags", [])) != ds.ARTICLE_TAGS:

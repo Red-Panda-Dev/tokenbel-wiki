@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -38,9 +37,6 @@ from ru_format import (
     plural,
     round_half_up,
 )
-
-MINSK = timezone(timedelta(hours=3))
-
 
 # --- shared with check_report.py -----------------------------------------
 
@@ -212,11 +208,10 @@ def rate_chart(data: dict[str, Any]) -> list[str] | None:
     return lines
 
 
-def suggested_dates(data: dict[str, Any], today: datetime | None = None) -> tuple[str, str]:
-    """Front matter: date = first day after the month, lastmod = today (not earlier)."""
+def suggested_dates(data: dict[str, Any]) -> tuple[str, str]:
+    """Front matter: date = lastmod = first day of the month after the report month."""
     date = data["meta"]["period"]["end_exclusive"]
-    now = (today or datetime.now(MINSK)).date().isoformat()
-    return date, max(date, now)
+    return date, date
 
 
 # --- helpers ---------------------------------------------------------------

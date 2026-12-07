@@ -9,7 +9,7 @@
 title: "Статистика рынка токенов за <MM.YYYY>"
 description: "<120–155 символов: «Статистика рынка токенов за <месяц> <год> года: …» — 2–3 главных факта>"
 date: "<meta.period.end_exclusive>"
-lastmod: "<сегодня, не раньше date — из листа фактов>"
+lastmod: "<как date>"
 draft: false
 tags:
   - "рынок токенов"
