@@ -34,6 +34,10 @@ content/
 - Одноразовая миграция BookStack создаёт чистые leaf bundles без `url`, `aliases`, legacy-адресов и BookStack metadata. Связи с исходниками остаются только в gitignored migration artifacts; изображения используют абсолютные CDN URL `https://cdn-wiki.tokenbel.info/wiki/assets/...`, а не локальные вложения.
 - Новые изображения не коммитьте в leaf bundles. Храните их только в gitignored `.wiki-media/inbox/` и используйте image marker `![alt](upload:section/file.png)`; для имён с пробелами — `![alt](<upload:section/file name.png>)` (угловые скобки обрамляют URL внутри markdown-синтаксиса, не отдельный marker). `wiki-media publish` заменяет marker на content-addressed CDN URL после R2 verification; не-image ссылки с `upload:` запрещены. Контракт marker'а и R2-логика — в `tools/wiki-media/AGENTS.md` и `tools/wiki-media/README.md`.
 
+## Monthly token market statistics
+
+Статьи `statistics/statistika-rynka-tokenov-belarusi/statistika-rynka-tokenov-za-<MMYYYY>/` для новых месяцев пишутся скиллом `.agents/skills/dataset-to-market-report/` из провалидированного `market_dataset.json` и проверяются его `check_report.py`: каждое число — из датасета, заголовки — по каркасу скилла. Опубликованные до него статьи (08.2025–11.2026) написаны по старой методике и валидатор не проходят; не переписывайте их без отдельного решения.
+
 ## Validation
 
 `make check` собирает сайт и проверяет `index.html`/`404.html`. Перед добавлением вложений убедитесь, что статья — leaf bundle (папка с `index.md`), а не branch (`_index.md`).
