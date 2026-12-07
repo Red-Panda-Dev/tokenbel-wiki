@@ -154,11 +154,8 @@ File: `package.json`
 
 ## Visual Reference
 
-The CSS pipeline takes visual inspiration from the main TokenBel application:
-
-- Reference files: `../tbel/src/tbel/static/css/input.css`
-- Reference templates: `../tbel/src/tbel/templates/base.html`
-- Reference elements: `../tbel/src/tbel/templates/elements/header.html`
+The CSS pipeline takes visual inspiration from the main TokenBel application
+(`https://tokenbel.info/`): its stylesheet, base page template and header.
 
 **Constraint**: Do not port dashboard components, AlpineJS, or analytics from the reference.
 
