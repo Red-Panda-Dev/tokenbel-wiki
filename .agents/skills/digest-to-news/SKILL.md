@@ -1,6 +1,6 @@
 ---
 name: digest-to-news
-description: Turns a TokenBel digest Markdown file (generate-digest draft from ../tbel, facts sheet, changelog or release notes) into a Russian news article in the current tokenbel-wiki format and saves it to content/news/<slug>/index.md. Use when given a path to a digest/дайджест and asked to prepare, write or publish a TokenBel service news post (новость, «что нового»).
+description: Turns a TokenBel digest Markdown file (generate-digest draft from the main TokenBel repository, facts sheet, changelog or release notes) into a Russian news article in the current tokenbel-wiki format and saves it to content/news/<slug>/index.md. Use when given a path to a digest/дайджест and asked to prepare, write or publish a TokenBel service news post (новость, «что нового»).
 ---
 
 # Новость TokenBel из дайджеста
@@ -10,8 +10,9 @@ description: Turns a TokenBel digest Markdown file (generate-digest draft from .
 
 **Выход:** один файл `content/news/<slug>/index.md` в текущем формате новостей (эталон —
 `content/news/portfeli-i-obligacii-15102026-17112026/index.md`). Больше ничего в
-репозитории не создаётся и не коммитится. Входной файл и соседние репозитории
-(`../tbel`, `../tokenbel-workers`) — только чтение.
+репозитории не создаётся и не коммитится. Входной файл и другие репозитории
+TokenBel — только чтение. Пути к ним даёт пользователь; не записывайте локальные пути
+в файлы этого публичного репозитория.
 
 Это не перенос текста, а редактура: дайджест — сырьё. В новость попадает только то, что
 читатель увидит, словами читателя, с точными метками интерфейса, оговорками и ссылками на
@@ -49,7 +50,7 @@ description: Turns a TokenBel digest Markdown file (generate-digest draft from .
 Прочитайте файл целиком (большой — частями). По `input-formats.md` определите формат
 (A–D), период `FROM`–`TO` и выпишите в сессии список фактов: тема, что изменилось для
 читателя, где, раньше → теперь, условия доступа, раздел. Для формата A загляните в лист
-фактов `../tbel/.local/digest/<FROM>-<TO>.facts.md`, если он есть. Период не
+фактов `<FROM>-<TO>.facts.md`, если пользователь его указал. Период не
 определяется — спросите пользователя.
 
 ### 2. Проверить перекрытие
@@ -71,11 +72,12 @@ grep -H '^date:' content/news/*/index.md | sort -t'"' -k2 | tail -5
 
 ### 4. Уточнить метки интерфейса и ссылки
 
-Метки в дайджесте часто пересказаны («переключатель на круговую»). Если рядом есть
-`../tbel`, найдите точную надпись в шаблонах и JS (только чтение):
+Метки в дайджесте часто пересказаны («переключатель на круговую»). Если пользователь
+указал локальную копию репозитория основного сервиса, найдите точную надпись в
+его шаблонах и JS (только чтение):
 
 ```bash
-grep -rn "Круговая" ../tbel/src/tbel/templates ../tbel/src/tbel/static/js | head
+grep -rn "Круговая" <main-repo> --include=*.html --include=*.js | head
 ```
 
 Найдена — пишите её дословно в «ёлочках» (кнопки — жирным). Не найдена — оставьте
