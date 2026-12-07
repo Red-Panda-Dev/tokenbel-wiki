@@ -50,4 +50,4 @@ All concept documents follow OKF v0.1 specification:
 - Stable cross-links forming navigable knowledge graph
 - Chronological log entries (newest first)
 
-Bundle scope: Repository root `/home/homer/Documents/Prog/RedPandaDev/tokenbel-wiki`
+Bundle scope: `tokenbel-wiki` repository root
