@@ -1,0 +1,2923 @@
+{
+  "meta": {
+    "schema": "tokenbel.token_market_dataset",
+    "schema_version": 2,
+    "report_month": "2026-11",
+    "period": {
+      "month": "2026-11",
+      "start": "2026-11-01",
+      "end_exclusive": "2026-12-01",
+      "last_day": "2026-11-30",
+      "calendar_days": 30,
+      "timezone": "Europe/Minsk",
+      "month_name_ru": {
+        "nominative": "ноябрь",
+        "genitive": "ноября",
+        "prepositional": "ноябре"
+      },
+      "year": 2026
+    },
+    "generated_at": "2026-12-07T19:12:26+03:00",
+    "source": {
+      "database": "redacted",
+      "snapshot": "single REPEATABLE READ, READ ONLY transaction",
+      "generator": "token-market-dataset"
+    },
+    "conventions": {
+      "money": "Decimal amounts rounded half-up to 0.01; *_byn are BYN, *_native are in the row currency.",
+      "percent": "0-100 rounded to 0.01; null when the denominator is zero.",
+      "dates": "ISO 8601; calendar dates are Europe/Minsk days.",
+      "codes": "platform codes are lower-case, currency codes upper-case ISO 4217.",
+      "ordering": "Breakdowns are sorted by count desc, then volume desc, then code asc."
+    },
+    "fx": {
+      "basis": "Newest currency_rate strictly before the exclusive month end (BYN per unit); BYN = 1. Used for sold, placed, secondary and market-wide issue values.",
+      "new_issue_basis": "New-emission issue volume: newest currency_rate with rate_date <= the emission's selling_start_date (see new_emissions.tokens[].issue_fx_rate).",
+      "rates": [
+        {
+          "currency": "BYN",
+          "rate_to_byn": 1,
+          "rate_date": null
+        },
+        {
+          "currency": "EUR",
+          "rate_to_byn": 3.2955,
+          "rate_date": "2026-11-30"
+        },
+        {
+          "currency": "RUB",
+          "rate_to_byn": 0.0367,
+          "rate_date": "2026-11-30"
+        },
+        {
+          "currency": "USD",
+          "rate_to_byn": 3.0065,
+          "rate_date": "2026-11-30"
+        }
+      ]
+    },
+    "coverage": {
+      "instrument_log_first_at": "2025-07-18T02:30:13.882908+03:00",
+      "instrument_log_last_at": "2026-12-07T19:07:08.736844+03:00",
+      "secondary_first_at": "2025-12-13T14:40:10.636140+03:00",
+      "secondary_last_at": "2026-12-07T19:11:24.603756+03:00",
+      "min_supported_month": "2025-08",
+      "secondary_status": "full",
+      "secondary_observed_from": "2026-11-01"
+    },
+    "filters": {
+      "rules": [
+        "emission.is_active AND company.is_active (test and withdrawn emissions excluded)",
+        "instrument.type_ = 'emission' (custom/user emissions excluded)",
+        "secondary offers are NOT filtered by offer is_active"
+      ],
+      "excluded_inactive_emission_count": 4
+    },
+    "labels": {
+      "platforms": {
+        "finstore": "Finstore",
+        "fainex": "Fainex",
+        "bynex": "Bynex",
+        "whitebird": "Whitebird"
+      },
+      "currencies": {
+        "BYN": "Белорусский рубль",
+        "USD": "Доллар США",
+        "EUR": "Евро",
+        "RUB": "Российский рубль",
+        "CNY": "Китайский юань",
+        "AED": "Дирхам ОАЭ"
+      },
+      "operation_types": {
+        "sell": "продажа",
+        "buy": "покупка"
+      },
+      "term_buckets": {
+        "under_1": "до 1 года",
+        "1_2": "1–2 года",
+        "2_3": "2–3 года",
+        "3_4": "3–4 года",
+        "4_5": "4–5 лет",
+        "over_5": "5 лет и более"
+      },
+      "end_kinds": {
+        "planned": "плановое погашение",
+        "early_redemption": "досрочное погашение"
+      }
+    },
+    "definitions": {
+      "new_emissions": "Active emissions whose selling_start_date falls inside the month (the monthly cohort).",
+      "issue_volume (new_emissions)": "total_fiat_amount in the emission currency (*_native) and in BYN at the official rate in force on the emission's selling_start_date (newest currency_rate with rate_date <= selling_start_date).",
+      "issue_volume (market_snapshot, maturities)": "total_fiat_amount converted at the month-end rate.",
+      "percent_rate": "Coupon rate of the token, % per year; averages are per currency only.",
+      "sold_share_of_issue_percent": "Sold value / issue value on one FX basis (month-end), i.e. independent of FX moves; per currency it equals the native-currency share.",
+      "sold_volume (new_emissions, primary_market)": "Tokens sold during the month (running-max cumulative sold at month end minus at month start) x nominal token price, converted to BYN at the month-end rate.",
+      "placed_volume": "Cumulative tokens sold up to the as-of boundary x nominal token price, in BYN.",
+      "in_circulation": "Launched before the month end and effective end date (planned stop or early redemption) on or after the month end.",
+      "launched_to_date": "Every active emission launched before the month end, including ended ones.",
+      "maturities": "Emissions whose effective end date (emission_stop, or finished_at for early redemption more than 3 days before emission_stop) falls inside the month.",
+      "secondary_market": "Every offer created in the month on any active emission, regardless of its current state or launch date. Offers are market intent, not executed trades; proposed volume is declared price x count.",
+      "untracked": "Launched before the month but without a sold observation at a boundary; sales unknown and excluded from sums.",
+      "sold_out_adjustment": "Platform did not log the final jump to SOLD_OUT; the unlogged tail is attributed to the moment of the last log."
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "check": "new_emissions.by_industry.emission_count",
+        "status": "passed",
+        "message": "Industry breakdown must account for every new emission.",
+        "expected": 12,
+        "actual": 12
+      },
+      {
+        "check": "new_emissions.by_platform.emission_count",
+        "status": "passed",
+        "message": "Platform breakdown must account for every new emission.",
+        "expected": 12,
+        "actual": 12
+      },
+      {
+        "check": "new_emissions.by_currency.emission_count",
+        "status": "passed",
+        "message": "Currency breakdown must account for every new emission.",
+        "expected": 12,
+        "actual": 12
+      },
+      {
+        "check": "new_emissions.circulation_terms.emission_count",
+        "status": "passed",
+        "message": "Circulation-term buckets must account for every new emission.",
+        "expected": 12,
+        "actual": 12
+      },
+      {
+        "check": "new_emissions.circulation_terms.platform:finstore",
+        "status": "passed",
+        "message": "Platform circulation-term buckets must match the platform emission count.",
+        "expected": 6,
+        "actual": 6
+      },
+      {
+        "check": "new_emissions.circulation_terms.platform:bynex",
+        "status": "passed",
+        "message": "Platform circulation-term buckets must match the platform emission count.",
+        "expected": 5,
+        "actual": 5
+      },
+      {
+        "check": "new_emissions.circulation_terms.platform:fainex",
+        "status": "passed",
+        "message": "Platform circulation-term buckets must match the platform emission count.",
+        "expected": 1,
+        "actual": 1
+      },
+      {
+        "check": "new_emissions.by_currency.issue_volume_byn",
+        "status": "passed",
+        "message": "Currency issue volumes must add up to the total within rounding.",
+        "expected": 18641725.0,
+        "actual": 18641725.0
+      },
+      {
+        "check": "new_emissions.by_platform.sold_volume_byn",
+        "status": "passed",
+        "message": "Platform sold volumes must add up to the total within rounding.",
+        "expected": 5590693.72,
+        "actual": 5590693.72
+      },
+      {
+        "check": "secondary.by_operation.offer_count",
+        "status": "passed",
+        "message": "Operation breakdown must account for every offer.",
+        "expected": 1035,
+        "actual": 1035
+      },
+      {
+        "check": "secondary.by_currency.offer_count",
+        "status": "passed",
+        "message": "Currency breakdown must account for every offer.",
+        "expected": 1035,
+        "actual": 1035
+      },
+      {
+        "check": "secondary.by_platform.offer_count",
+        "status": "passed",
+        "message": "Platform breakdown must account for every offer.",
+        "expected": 1035,
+        "actual": 1035
+      },
+      {
+        "check": "secondary.daily.offer_count",
+        "status": "passed",
+        "message": "Daily series must account for every offer.",
+        "expected": 1035,
+        "actual": 1035
+      },
+      {
+        "check": "primary.sold_within_total_tokens",
+        "status": "passed",
+        "message": "Cumulative sold units must not exceed total tokens."
+      },
+      {
+        "check": "primary.sales_non_negative",
+        "status": "passed",
+        "message": "Monthly primary sales must not be negative."
+      },
+      {
+        "check": "primary.new_in_month_matches_new_emissions",
+        "status": "passed",
+        "message": "Primary sales of new emissions must equal the new-emission sold volume.",
+        "expected": 5590693.72,
+        "actual": 5590693.72
+      },
+      {
+        "check": "secondary.offer_activity_filter_absent",
+        "status": "passed",
+        "message": "secondary_offers.sql must not filter offers on is_active.",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "check": "primary.sold_out_adjustments",
+        "status": "info",
+        "message": "Unlogged SOLD_OUT tails attributed to the month of the last sold observation.",
+        "expected": null,
+        "actual": 6,
+        "details": {
+          "tail_volume_byn": 175049.8
+        }
+      },
+      {
+        "check": "primary.log_decreases_ignored",
+        "status": "info",
+        "message": "Emissions whose cumulative sold log contains drops; the running maximum ignores them.",
+        "expected": null,
+        "actual": 46
+      },
+      {
+        "check": "filters.excluded_inactive_emissions",
+        "status": "info",
+        "message": "Inactive emissions and emissions of inactive companies are excluded everywhere.",
+        "expected": null,
+        "actual": 4
+      }
+    ]
+  },
+  "kpis": {
+    "new_emission_count": 12,
+    "new_issuer_count": 12,
+    "new_platform_count": 3,
+    "new_currency_count": 2,
+    "new_issue_volume_byn": 18641725.0,
+    "new_sold_volume_byn": 5590693.72,
+    "new_sold_share_of_issue_percent": 29.93,
+    "new_avg_issue_volume_byn": 1553477.08,
+    "primary_sold_volume_byn": 13334306.63,
+    "primary_emissions_with_sales": 32,
+    "primary_issuers_with_sales": 23,
+    "active_emission_count": 313,
+    "active_issuer_count": 81,
+    "active_issue_volume_byn": 574163455.0,
+    "active_placed_volume_byn": 440479035.42,
+    "cumulative_emission_count": 359,
+    "cumulative_issuer_count": 86,
+    "cumulative_issue_volume_byn": 616087145.0,
+    "cumulative_placed_volume_byn": 479464299.85,
+    "ended_emission_count": 6,
+    "early_redemption_count": 5,
+    "secondary_coverage": "full",
+    "secondary_offer_count": 1035,
+    "secondary_sell_count": 979,
+    "secondary_buy_count": 56,
+    "secondary_tokens_with_offers": 160,
+    "secondary_avg_offers_per_covered_day": 34.5,
+    "secondary_max_offers_per_day": 240,
+    "secondary_proposed_volume_byn": 2686424.87
+  },
+  "kpis_by_currency": {
+    "USD": {
+      "new_emission_count": 6,
+      "new_issuer_count": 6,
+      "new_issue_volume_native": 4550000.0,
+      "new_issue_volume_byn": 13641725.0,
+      "new_avg_issue_volume_native": 758333.33,
+      "new_avg_issue_volume_byn": 2273620.83,
+      "new_avg_percent_rate": 4.78,
+      "new_min_percent_rate": 4.2,
+      "new_max_percent_rate": 5.5,
+      "new_issue_weighted_avg_percent_rate": 4.72,
+      "new_sold_volume_native": 682110.0,
+      "new_sold_volume_byn": 2050763.72,
+      "new_sold_share_of_issue_percent": 14.99
+    },
+    "BYN": {
+      "new_emission_count": 6,
+      "new_issuer_count": 6,
+      "new_issue_volume_native": 5000000.0,
+      "new_issue_volume_byn": 5000000.0,
+      "new_avg_issue_volume_native": 833333.33,
+      "new_avg_issue_volume_byn": 833333.33,
+      "new_avg_percent_rate": 17.75,
+      "new_min_percent_rate": 14.5,
+      "new_max_percent_rate": 20.0,
+      "new_issue_weighted_avg_percent_rate": 17.09,
+      "new_sold_volume_native": 3539930.0,
+      "new_sold_volume_byn": 3539930.0,
+      "new_sold_share_of_issue_percent": 70.8
+    }
+  },
+  "comparisons": {
+    "previous_month": {
+      "available": true,
+      "report_month": "2026-10",
+      "period": {
+        "month": "2026-10",
+        "start": "2026-10-01",
+        "end_exclusive": "2026-11-01",
+        "last_day": "2026-10-31",
+        "calendar_days": 31,
+        "timezone": "Europe/Minsk",
+        "month_name_ru": {
+          "nominative": "октябрь",
+          "genitive": "октября",
+          "prepositional": "октябре"
+        },
+        "year": 2026
+      },
+      "validation_status": "passed",
+      "kpis": {
+        "new_emission_count": 7,
+        "new_issuer_count": 6,
+        "new_platform_count": 2,
+        "new_currency_count": 2,
+        "new_issue_volume_byn": 18045280.0,
+        "new_sold_volume_byn": 11443096.66,
+        "new_sold_share_of_issue_percent": 63.64,
+        "new_avg_issue_volume_byn": 2577897.14,
+        "primary_sold_volume_byn": 22401064.81,
+        "primary_emissions_with_sales": 32,
+        "primary_issuers_with_sales": 22,
+        "active_emission_count": 307,
+        "active_issuer_count": 82,
+        "active_issue_volume_byn": 553693745.0,
+        "active_placed_volume_byn": 426906215.71,
+        "cumulative_emission_count": 347,
+        "cumulative_issuer_count": 86,
+        "cumulative_issue_volume_byn": 589365627.0,
+        "cumulative_placed_volume_byn": 460064998.94,
+        "ended_emission_count": 6,
+        "early_redemption_count": 4,
+        "secondary_coverage": "full",
+        "secondary_offer_count": 3471,
+        "secondary_sell_count": 3155,
+        "secondary_buy_count": 316,
+        "secondary_tokens_with_offers": 161,
+        "secondary_avg_offers_per_covered_day": 111.97,
+        "secondary_max_offers_per_day": 298,
+        "secondary_proposed_volume_byn": 7823209.39
+      },
+      "deltas": {
+        "new_emission_count": {
+          "current": 12,
+          "comparison": 7,
+          "abs_change": 5,
+          "pct_change": 71.43
+        },
+        "new_issuer_count": {
+          "current": 12,
+          "comparison": 6,
+          "abs_change": 6,
+          "pct_change": 100.0
+        },
+        "new_platform_count": {
+          "current": 3,
+          "comparison": 2,
+          "abs_change": 1,
+          "pct_change": 50.0
+        },
+        "new_currency_count": {
+          "current": 2,
+          "comparison": 2,
+          "abs_change": 0,
+          "pct_change": 0.0
+        },
+        "new_issue_volume_byn": {
+          "current": 18641725.0,
+          "comparison": 18045280.0,
+          "abs_change": 596445.0,
+          "pct_change": 3.31
+        },
+        "new_sold_volume_byn": {
+          "current": 5590693.72,
+          "comparison": 11443096.66,
+          "abs_change": -5852402.94,
+          "pct_change": -51.14
+        },
+        "new_sold_share_of_issue_percent": {
+          "current": 29.93,
+          "comparison": 63.64,
+          "abs_change": -33.71,
+          "pct_change": -52.97
+        },
+        "new_avg_issue_volume_byn": {
+          "current": 1553477.08,
+          "comparison": 2577897.14,
+          "abs_change": -1024420.06,
+          "pct_change": -39.74
+        },
+        "primary_sold_volume_byn": {
+          "current": 13334306.63,
+          "comparison": 22401064.81,
+          "abs_change": -9066758.18,
+          "pct_change": -40.47
+        },
+        "primary_emissions_with_sales": {
+          "current": 32,
+          "comparison": 32,
+          "abs_change": 0,
+          "pct_change": 0.0
+        },
+        "primary_issuers_with_sales": {
+          "current": 23,
+          "comparison": 22,
+          "abs_change": 1,
+          "pct_change": 4.55
+        },
+        "active_emission_count": {
+          "current": 313,
+          "comparison": 307,
+          "abs_change": 6,
+          "pct_change": 1.95
+        },
+        "active_issuer_count": {
+          "current": 81,
+          "comparison": 82,
+          "abs_change": -1,
+          "pct_change": -1.22
+        },
+        "active_issue_volume_byn": {
+          "current": 574163455.0,
+          "comparison": 553693745.0,
+          "abs_change": 20469710.0,
+          "pct_change": 3.7
+        },
+        "active_placed_volume_byn": {
+          "current": 440479035.42,
+          "comparison": 426906215.71,
+          "abs_change": 13572819.71,
+          "pct_change": 3.18
+        },
+        "cumulative_emission_count": {
+          "current": 359,
+          "comparison": 347,
+          "abs_change": 12,
+          "pct_change": 3.46
+        },
+        "cumulative_issuer_count": {
+          "current": 86,
+          "comparison": 86,
+          "abs_change": 0,
+          "pct_change": 0.0
+        },
+        "cumulative_issue_volume_byn": {
+          "current": 616087145.0,
+          "comparison": 589365627.0,
+          "abs_change": 26721518.0,
+          "pct_change": 4.53
+        },
+        "cumulative_placed_volume_byn": {
+          "current": 479464299.85,
+          "comparison": 460064998.94,
+          "abs_change": 19399300.91,
+          "pct_change": 4.22
+        },
+        "ended_emission_count": {
+          "current": 6,
+          "comparison": 6,
+          "abs_change": 0,
+          "pct_change": 0.0
+        },
+        "early_redemption_count": {
+          "current": 5,
+          "comparison": 4,
+          "abs_change": 1,
+          "pct_change": 25.0
+        },
+        "secondary_offer_count": {
+          "current": 1035,
+          "comparison": 3471,
+          "abs_change": -2436,
+          "pct_change": -70.18
+        },
+        "secondary_sell_count": {
+          "current": 979,
+          "comparison": 3155,
+          "abs_change": -2176,
+          "pct_change": -68.97
+        },
+        "secondary_buy_count": {
+          "current": 56,
+          "comparison": 316,
+          "abs_change": -260,
+          "pct_change": -82.28
+        },
+        "secondary_tokens_with_offers": {
+          "current": 160,
+          "comparison": 161,
+          "abs_change": -1,
+          "pct_change": -0.62
+        },
+        "secondary_avg_offers_per_covered_day": {
+          "current": 34.5,
+          "comparison": 111.97,
+          "abs_change": -77.47,
+          "pct_change": -69.19
+        },
+        "secondary_max_offers_per_day": {
+          "current": 240,
+          "comparison": 298,
+          "abs_change": -58,
+          "pct_change": -19.46
+        },
+        "secondary_proposed_volume_byn": {
+          "current": 2686424.87,
+          "comparison": 7823209.39,
+          "abs_change": -5136784.52,
+          "pct_change": -65.66
+        }
+      },
+      "kpis_by_currency": {
+        "USD": {
+          "new_emission_count": 4,
+          "new_issuer_count": 4,
+          "new_issue_volume_native": 5100000.0,
+          "new_issue_volume_byn": 15089280.0,
+          "new_avg_issue_volume_native": 1275000.0,
+          "new_avg_issue_volume_byn": 3772320.0,
+          "new_avg_percent_rate": 5.58,
+          "new_min_percent_rate": 4.2,
+          "new_max_percent_rate": 9.0,
+          "new_issue_weighted_avg_percent_rate": 5.28,
+          "new_sold_volume_native": 3844300.0,
+          "new_sold_volume_byn": 11326076.66,
+          "new_sold_share_of_issue_percent": 75.38
+        },
+        "BYN": {
+          "new_emission_count": 3,
+          "new_issuer_count": 2,
+          "new_issue_volume_native": 2956000.0,
+          "new_issue_volume_byn": 2956000.0,
+          "new_avg_issue_volume_native": 985333.33,
+          "new_avg_issue_volume_byn": 985333.33,
+          "new_avg_percent_rate": 17.33,
+          "new_min_percent_rate": 16.25,
+          "new_max_percent_rate": 18.0,
+          "new_issue_weighted_avg_percent_rate": 17.65,
+          "new_sold_volume_native": 117020.0,
+          "new_sold_volume_byn": 117020.0,
+          "new_sold_share_of_issue_percent": 3.96
+        }
+      },
+      "deltas_by_currency": {
+        "USD": {
+          "new_emission_count": {
+            "current": 6,
+            "comparison": 4,
+            "abs_change": 2,
+            "pct_change": 50.0
+          },
+          "new_issuer_count": {
+            "current": 6,
+            "comparison": 4,
+            "abs_change": 2,
+            "pct_change": 50.0
+          },
+          "new_issue_volume_native": {
+            "current": 4550000.0,
+            "comparison": 5100000.0,
+            "abs_change": -550000.0,
+            "pct_change": -10.78
+          },
+          "new_issue_volume_byn": {
+            "current": 13641725.0,
+            "comparison": 15089280.0,
+            "abs_change": -1447555.0,
+            "pct_change": -9.59
+          },
+          "new_avg_issue_volume_native": {
+            "current": 758333.33,
+            "comparison": 1275000.0,
+            "abs_change": -516666.67,
+            "pct_change": -40.52
+          },
+          "new_avg_issue_volume_byn": {
+            "current": 2273620.83,
+            "comparison": 3772320.0,
+            "abs_change": -1498699.17,
+            "pct_change": -39.73
+          },
+          "new_avg_percent_rate": {
+            "current": 4.78,
+            "comparison": 5.58,
+            "abs_change": -0.8,
+            "pct_change": -14.34
+          },
+          "new_min_percent_rate": {
+            "current": 4.2,
+            "comparison": 4.2,
+            "abs_change": 0.0,
+            "pct_change": 0.0
+          },
+          "new_max_percent_rate": {
+            "current": 5.5,
+            "comparison": 9.0,
+            "abs_change": -3.5,
+            "pct_change": -38.89
+          },
+          "new_issue_weighted_avg_percent_rate": {
+            "current": 4.72,
+            "comparison": 5.28,
+            "abs_change": -0.56,
+            "pct_change": -10.61
+          },
+          "new_sold_volume_native": {
+            "current": 682110.0,
+            "comparison": 3844300.0,
+            "abs_change": -3162190.0,
+            "pct_change": -82.26
+          },
+          "new_sold_volume_byn": {
+            "current": 2050763.72,
+            "comparison": 11326076.66,
+            "abs_change": -9275312.94,
+            "pct_change": -81.89
+          },
+          "new_sold_share_of_issue_percent": {
+            "current": 14.99,
+            "comparison": 75.38,
+            "abs_change": -60.39,
+            "pct_change": -80.11
+          }
+        },
+        "BYN": {
+          "new_emission_count": {
+            "current": 6,
+            "comparison": 3,
+            "abs_change": 3,
+            "pct_change": 100.0
+          },
+          "new_issuer_count": {
+            "current": 6,
+            "comparison": 2,
+            "abs_change": 4,
+            "pct_change": 200.0
+          },
+          "new_issue_volume_native": {
+            "current": 5000000.0,
+            "comparison": 2956000.0,
+            "abs_change": 2044000.0,
+            "pct_change": 69.15
+          },
+          "new_issue_volume_byn": {
+            "current": 5000000.0,
+            "comparison": 2956000.0,
+            "abs_change": 2044000.0,
+            "pct_change": 69.15
+          },
+          "new_avg_issue_volume_native": {
+            "current": 833333.33,
+            "comparison": 985333.33,
+            "abs_change": -152000.0,
+            "pct_change": -15.43
+          },
+          "new_avg_issue_volume_byn": {
+            "current": 833333.33,
+            "comparison": 985333.33,
+            "abs_change": -152000.0,
+            "pct_change": -15.43
+          },
+          "new_avg_percent_rate": {
+            "current": 17.75,
+            "comparison": 17.33,
+            "abs_change": 0.42,
+            "pct_change": 2.42
+          },
+          "new_min_percent_rate": {
+            "current": 14.5,
+            "comparison": 16.25,
+            "abs_change": -1.75,
+            "pct_change": -10.77
+          },
+          "new_max_percent_rate": {
+            "current": 20.0,
+            "comparison": 18.0,
+            "abs_change": 2.0,
+            "pct_change": 11.11
+          },
+          "new_issue_weighted_avg_percent_rate": {
+            "current": 17.09,
+            "comparison": 17.65,
+            "abs_change": -0.56,
+            "pct_change": -3.17
+          },
+          "new_sold_volume_native": {
+            "current": 3539930.0,
+            "comparison": 117020.0,
+            "abs_change": 3422910.0,
+            "pct_change": 2925.06
+          },
+          "new_sold_volume_byn": {
+            "current": 3539930.0,
+            "comparison": 117020.0,
+            "abs_change": 3422910.0,
+            "pct_change": 2925.06
+          },
+          "new_sold_share_of_issue_percent": {
+            "current": 70.8,
+            "comparison": 3.96,
+            "abs_change": 66.84,
+            "pct_change": 1687.88
+          }
+        }
+      },
+      "notes": [
+        "BYN values of each period use that period's own FX rates: new-emission issue volume at each emission's selling-start-date rate, everything else at the month-end rate."
+      ]
+    },
+    "previous_year_month": {
+      "available": true,
+      "report_month": "2025-11",
+      "period": {
+        "month": "2025-11",
+        "start": "2025-11-01",
+        "end_exclusive": "2025-12-01",
+        "last_day": "2025-11-30",
+        "calendar_days": 30,
+        "timezone": "Europe/Minsk",
+        "month_name_ru": {
+          "nominative": "ноябрь",
+          "genitive": "ноября",
+          "prepositional": "ноябре"
+        },
+        "year": 2025
+      },
+      "validation_status": "passed_with_warnings",
+      "kpis": {
+        "new_emission_count": 17,
+        "new_issuer_count": 13,
+        "new_platform_count": 3,
+        "new_currency_count": 3,
+        "new_issue_volume_byn": 17547595.0,
+        "new_sold_volume_byn": 10443952.1,
+        "new_sold_share_of_issue_percent": 60.06,
+        "new_avg_issue_volume_byn": 1032211.47,
+        "primary_sold_volume_byn": 35163929.78,
+        "primary_emissions_with_sales": 70,
+        "primary_issuers_with_sales": 43,
+        "active_emission_count": 199,
+        "active_issuer_count": 65,
+        "active_issue_volume_byn": 983019253.0,
+        "active_placed_volume_byn": 418176712.2,
+        "cumulative_emission_count": 207,
+        "cumulative_issuer_count": 66,
+        "cumulative_issue_volume_byn": 987009963.0,
+        "cumulative_placed_volume_byn": 421387870.46,
+        "ended_emission_count": 1,
+        "early_redemption_count": 0,
+        "secondary_coverage": "none",
+        "secondary_offer_count": null,
+        "secondary_sell_count": null,
+        "secondary_buy_count": null,
+        "secondary_tokens_with_offers": null,
+        "secondary_avg_offers_per_covered_day": null,
+        "secondary_max_offers_per_day": null,
+        "secondary_proposed_volume_byn": null
+      },
+      "deltas": {
+        "new_emission_count": {
+          "current": 12,
+          "comparison": 17,
+          "abs_change": -5,
+          "pct_change": -29.41
+        },
+        "new_issuer_count": {
+          "current": 12,
+          "comparison": 13,
+          "abs_change": -1,
+          "pct_change": -7.69
+        },
+        "new_platform_count": {
+          "current": 3,
+          "comparison": 3,
+          "abs_change": 0,
+          "pct_change": 0.0
+        },
+        "new_currency_count": {
+          "current": 2,
+          "comparison": 3,
+          "abs_change": -1,
+          "pct_change": -33.33
+        },
+        "new_issue_volume_byn": {
+          "current": 18641725.0,
+          "comparison": 17547595.0,
+          "abs_change": 1094130.0,
+          "pct_change": 6.24
+        },
+        "new_sold_volume_byn": {
+          "current": 5590693.72,
+          "comparison": 10443952.1,
+          "abs_change": -4853258.38,
+          "pct_change": -46.47
+        },
+        "new_sold_share_of_issue_percent": {
+          "current": 29.93,
+          "comparison": 60.06,
+          "abs_change": -30.13,
+          "pct_change": -50.17
+        },
+        "new_avg_issue_volume_byn": {
+          "current": 1553477.08,
+          "comparison": 1032211.47,
+          "abs_change": 521265.61,
+          "pct_change": 50.5
+        },
+        "primary_sold_volume_byn": {
+          "current": 13334306.63,
+          "comparison": 35163929.78,
+          "abs_change": -21829623.15,
+          "pct_change": -62.08
+        },
+        "primary_emissions_with_sales": {
+          "current": 32,
+          "comparison": 70,
+          "abs_change": -38,
+          "pct_change": -54.29
+        },
+        "primary_issuers_with_sales": {
+          "current": 23,
+          "comparison": 43,
+          "abs_change": -20,
+          "pct_change": -46.51
+        },
+        "active_emission_count": {
+          "current": 313,
+          "comparison": 199,
+          "abs_change": 114,
+          "pct_change": 57.29
+        },
+        "active_issuer_count": {
+          "current": 81,
+          "comparison": 65,
+          "abs_change": 16,
+          "pct_change": 24.62
+        },
+        "active_issue_volume_byn": {
+          "current": 574163455.0,
+          "comparison": 983019253.0,
+          "abs_change": -408855798.0,
+          "pct_change": -41.59
+        },
+        "active_placed_volume_byn": {
+          "current": 440479035.42,
+          "comparison": 418176712.2,
+          "abs_change": 22302323.22,
+          "pct_change": 5.33
+        },
+        "cumulative_emission_count": {
+          "current": 359,
+          "comparison": 207,
+          "abs_change": 152,
+          "pct_change": 73.43
+        },
+        "cumulative_issuer_count": {
+          "current": 86,
+          "comparison": 66,
+          "abs_change": 20,
+          "pct_change": 30.3
+        },
+        "cumulative_issue_volume_byn": {
+          "current": 616087145.0,
+          "comparison": 987009963.0,
+          "abs_change": -370922818.0,
+          "pct_change": -37.58
+        },
+        "cumulative_placed_volume_byn": {
+          "current": 479464299.85,
+          "comparison": 421387870.46,
+          "abs_change": 58076429.39,
+          "pct_change": 13.78
+        },
+        "ended_emission_count": {
+          "current": 6,
+          "comparison": 1,
+          "abs_change": 5,
+          "pct_change": 500.0
+        },
+        "early_redemption_count": {
+          "current": 5,
+          "comparison": 0,
+          "abs_change": 5,
+          "pct_change": null
+        },
+        "secondary_offer_count": {
+          "current": 1035,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        },
+        "secondary_sell_count": {
+          "current": 979,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        },
+        "secondary_buy_count": {
+          "current": 56,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        },
+        "secondary_tokens_with_offers": {
+          "current": 160,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        },
+        "secondary_avg_offers_per_covered_day": {
+          "current": 34.5,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        },
+        "secondary_max_offers_per_day": {
+          "current": 240,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        },
+        "secondary_proposed_volume_byn": {
+          "current": 2686424.87,
+          "comparison": null,
+          "abs_change": null,
+          "pct_change": null
+        }
+      },
+      "kpis_by_currency": {
+        "BYN": {
+          "new_emission_count": 10,
+          "new_issuer_count": 9,
+          "new_issue_volume_native": 8850000.0,
+          "new_issue_volume_byn": 8850000.0,
+          "new_avg_issue_volume_native": 885000.0,
+          "new_avg_issue_volume_byn": 885000.0,
+          "new_avg_percent_rate": 21.95,
+          "new_min_percent_rate": 20.0,
+          "new_max_percent_rate": 23.0,
+          "new_issue_weighted_avg_percent_rate": 21.63,
+          "new_sold_volume_native": 7505620.0,
+          "new_sold_volume_byn": 7505620.0,
+          "new_sold_share_of_issue_percent": 84.81
+        },
+        "USD": {
+          "new_emission_count": 6,
+          "new_issuer_count": 4,
+          "new_issue_volume_native": 2350000.0,
+          "new_issue_volume_byn": 6982245.0,
+          "new_avg_issue_volume_native": 391666.67,
+          "new_avg_issue_volume_byn": 1163707.5,
+          "new_avg_percent_rate": 9.0,
+          "new_min_percent_rate": 7.25,
+          "new_max_percent_rate": 10.0,
+          "new_issue_weighted_avg_percent_rate": 8.72,
+          "new_sold_volume_native": 969500.0,
+          "new_sold_volume_byn": 2826383.35,
+          "new_sold_share_of_issue_percent": 41.26
+        },
+        "EUR": {
+          "new_emission_count": 1,
+          "new_issuer_count": 1,
+          "new_issue_volume_native": 500000.0,
+          "new_issue_volume_byn": 1715350.0,
+          "new_avg_issue_volume_native": 500000.0,
+          "new_avg_issue_volume_byn": 1715350.0,
+          "new_avg_percent_rate": 6.75,
+          "new_min_percent_rate": 6.75,
+          "new_max_percent_rate": 6.75,
+          "new_issue_weighted_avg_percent_rate": 6.75,
+          "new_sold_volume_native": 33170.0,
+          "new_sold_volume_byn": 111948.75,
+          "new_sold_share_of_issue_percent": 6.63
+        }
+      },
+      "deltas_by_currency": {
+        "USD": {
+          "new_emission_count": {
+            "current": 6,
+            "comparison": 6,
+            "abs_change": 0,
+            "pct_change": 0.0
+          },
+          "new_issuer_count": {
+            "current": 6,
+            "comparison": 4,
+            "abs_change": 2,
+            "pct_change": 50.0
+          },
+          "new_issue_volume_native": {
+            "current": 4550000.0,
+            "comparison": 2350000.0,
+            "abs_change": 2200000.0,
+            "pct_change": 93.62
+          },
+          "new_issue_volume_byn": {
+            "current": 13641725.0,
+            "comparison": 6982245.0,
+            "abs_change": 6659480.0,
+            "pct_change": 95.38
+          },
+          "new_avg_issue_volume_native": {
+            "current": 758333.33,
+            "comparison": 391666.67,
+            "abs_change": 366666.66,
+            "pct_change": 93.62
+          },
+          "new_avg_issue_volume_byn": {
+            "current": 2273620.83,
+            "comparison": 1163707.5,
+            "abs_change": 1109913.33,
+            "pct_change": 95.38
+          },
+          "new_avg_percent_rate": {
+            "current": 4.78,
+            "comparison": 9.0,
+            "abs_change": -4.22,
+            "pct_change": -46.89
+          },
+          "new_min_percent_rate": {
+            "current": 4.2,
+            "comparison": 7.25,
+            "abs_change": -3.05,
+            "pct_change": -42.07
+          },
+          "new_max_percent_rate": {
+            "current": 5.5,
+            "comparison": 10.0,
+            "abs_change": -4.5,
+            "pct_change": -45.0
+          },
+          "new_issue_weighted_avg_percent_rate": {
+            "current": 4.72,
+            "comparison": 8.72,
+            "abs_change": -4.0,
+            "pct_change": -45.87
+          },
+          "new_sold_volume_native": {
+            "current": 682110.0,
+            "comparison": 969500.0,
+            "abs_change": -287390.0,
+            "pct_change": -29.64
+          },
+          "new_sold_volume_byn": {
+            "current": 2050763.72,
+            "comparison": 2826383.35,
+            "abs_change": -775619.63,
+            "pct_change": -27.44
+          },
+          "new_sold_share_of_issue_percent": {
+            "current": 14.99,
+            "comparison": 41.26,
+            "abs_change": -26.27,
+            "pct_change": -63.67
+          }
+        },
+        "BYN": {
+          "new_emission_count": {
+            "current": 6,
+            "comparison": 10,
+            "abs_change": -4,
+            "pct_change": -40.0
+          },
+          "new_issuer_count": {
+            "current": 6,
+            "comparison": 9,
+            "abs_change": -3,
+            "pct_change": -33.33
+          },
+          "new_issue_volume_native": {
+            "current": 5000000.0,
+            "comparison": 8850000.0,
+            "abs_change": -3850000.0,
+            "pct_change": -43.5
+          },
+          "new_issue_volume_byn": {
+            "current": 5000000.0,
+            "comparison": 8850000.0,
+            "abs_change": -3850000.0,
+            "pct_change": -43.5
+          },
+          "new_avg_issue_volume_native": {
+            "current": 833333.33,
+            "comparison": 885000.0,
+            "abs_change": -51666.67,
+            "pct_change": -5.84
+          },
+          "new_avg_issue_volume_byn": {
+            "current": 833333.33,
+            "comparison": 885000.0,
+            "abs_change": -51666.67,
+            "pct_change": -5.84
+          },
+          "new_avg_percent_rate": {
+            "current": 17.75,
+            "comparison": 21.95,
+            "abs_change": -4.2,
+            "pct_change": -19.13
+          },
+          "new_min_percent_rate": {
+            "current": 14.5,
+            "comparison": 20.0,
+            "abs_change": -5.5,
+            "pct_change": -27.5
+          },
+          "new_max_percent_rate": {
+            "current": 20.0,
+            "comparison": 23.0,
+            "abs_change": -3.0,
+            "pct_change": -13.04
+          },
+          "new_issue_weighted_avg_percent_rate": {
+            "current": 17.09,
+            "comparison": 21.63,
+            "abs_change": -4.54,
+            "pct_change": -20.99
+          },
+          "new_sold_volume_native": {
+            "current": 3539930.0,
+            "comparison": 7505620.0,
+            "abs_change": -3965690.0,
+            "pct_change": -52.84
+          },
+          "new_sold_volume_byn": {
+            "current": 3539930.0,
+            "comparison": 7505620.0,
+            "abs_change": -3965690.0,
+            "pct_change": -52.84
+          },
+          "new_sold_share_of_issue_percent": {
+            "current": 70.8,
+            "comparison": 84.81,
+            "abs_change": -14.01,
+            "pct_change": -16.52
+          }
+        },
+        "EUR": {
+          "new_emission_count": {
+            "current": 0,
+            "comparison": 1,
+            "abs_change": -1,
+            "pct_change": -100.0
+          },
+          "new_issuer_count": {
+            "current": 0,
+            "comparison": 1,
+            "abs_change": -1,
+            "pct_change": -100.0
+          },
+          "new_issue_volume_native": {
+            "current": 0,
+            "comparison": 500000.0,
+            "abs_change": -500000.0,
+            "pct_change": -100.0
+          },
+          "new_issue_volume_byn": {
+            "current": 0,
+            "comparison": 1715350.0,
+            "abs_change": -1715350.0,
+            "pct_change": -100.0
+          },
+          "new_avg_issue_volume_native": {
+            "current": null,
+            "comparison": 500000.0,
+            "abs_change": null,
+            "pct_change": null
+          },
+          "new_avg_issue_volume_byn": {
+            "current": null,
+            "comparison": 1715350.0,
+            "abs_change": null,
+            "pct_change": null
+          },
+          "new_avg_percent_rate": {
+            "current": null,
+            "comparison": 6.75,
+            "abs_change": null,
+            "pct_change": null
+          },
+          "new_min_percent_rate": {
+            "current": null,
+            "comparison": 6.75,
+            "abs_change": null,
+            "pct_change": null
+          },
+          "new_max_percent_rate": {
+            "current": null,
+            "comparison": 6.75,
+            "abs_change": null,
+            "pct_change": null
+          },
+          "new_issue_weighted_avg_percent_rate": {
+            "current": null,
+            "comparison": 6.75,
+            "abs_change": null,
+            "pct_change": null
+          },
+          "new_sold_volume_native": {
+            "current": 0,
+            "comparison": 33170.0,
+            "abs_change": -33170.0,
+            "pct_change": -100.0
+          },
+          "new_sold_volume_byn": {
+            "current": 0,
+            "comparison": 111948.75,
+            "abs_change": -111948.75,
+            "pct_change": -100.0
+          },
+          "new_sold_share_of_issue_percent": {
+            "current": null,
+            "comparison": 6.63,
+            "abs_change": null,
+            "pct_change": null
+          }
+        }
+      },
+      "notes": [
+        "Secondary-market coverage differs: current=full, comparison=none; secondary deltas are not like-for-like.",
+        "BYN values of each period use that period's own FX rates: new-emission issue volume at each emission's selling-start-date rate, everything else at the month-end rate."
+      ]
+    }
+  },
+  "new_emissions": {
+    "totals": {
+      "emission_count": 12,
+      "issuer_count": 12,
+      "repeat_issuer_count": 0,
+      "platform_count": 3,
+      "currency_count": 2,
+      "industry_count": 4,
+      "issue_volume_byn": 18641725.0,
+      "sold_volume_byn": 5590693.72,
+      "sold_share_of_issue_percent": 29.93,
+      "avg_issue_volume_byn": 1553477.08,
+      "emissions_per_issuer": 1.0,
+      "max_emissions_by_one_issuer": 1
+    },
+    "by_industry": [
+      {
+        "industry": "лизинг",
+        "industry_missing": false,
+        "issuer_count": 8,
+        "emission_count": 8,
+        "issue_volume_byn": 13401825.0,
+        "issue_share_percent": 71.89,
+        "sold_volume_byn": 3394469.99,
+        "sold_share_of_issue_percent": 25.29
+      },
+      {
+        "industry": "МФО",
+        "industry_missing": false,
+        "issuer_count": 2,
+        "emission_count": 2,
+        "issue_volume_byn": 1350000.0,
+        "issue_share_percent": 7.24,
+        "sold_volume_byn": 1283300.0,
+        "sold_share_of_issue_percent": 95.06
+      },
+      {
+        "industry": "аренда недвижимости",
+        "industry_missing": false,
+        "issuer_count": 1,
+        "emission_count": 1,
+        "issue_volume_byn": 3006100.0,
+        "issue_share_percent": 16.13,
+        "sold_volume_byn": 10973.73,
+        "sold_share_of_issue_percent": 0.37
+      },
+      {
+        "industry": "торговля",
+        "industry_missing": false,
+        "issuer_count": 1,
+        "emission_count": 1,
+        "issue_volume_byn": 883800.0,
+        "issue_share_percent": 4.74,
+        "sold_volume_byn": 901950.0,
+        "sold_share_of_issue_percent": 100.0
+      }
+    ],
+    "by_platform": [
+      {
+        "platform": "finstore",
+        "platform_label": "Finstore",
+        "issuer_count": 6,
+        "emission_count": 6,
+        "emission_share_percent": 50.0,
+        "issue_volume_byn": 12003250.0,
+        "issue_share_percent": 64.39,
+        "sold_volume_byn": 2726514.99,
+        "sold_share_of_issue_percent": 22.68
+      },
+      {
+        "platform": "bynex",
+        "platform_label": "Bynex",
+        "issuer_count": 5,
+        "emission_count": 5,
+        "emission_share_percent": 41.67,
+        "issue_volume_byn": 6288475.0,
+        "issue_share_percent": 33.73,
+        "sold_volume_byn": 2514178.73,
+        "sold_share_of_issue_percent": 39.84
+      },
+      {
+        "platform": "fainex",
+        "platform_label": "Fainex",
+        "issuer_count": 1,
+        "emission_count": 1,
+        "emission_share_percent": 8.33,
+        "issue_volume_byn": 350000.0,
+        "issue_share_percent": 1.88,
+        "sold_volume_byn": 350000.0,
+        "sold_share_of_issue_percent": 100.0
+      }
+    ],
+    "by_currency": [
+      {
+        "currency": "USD",
+        "currency_label": "Доллар США",
+        "issuer_count": 6,
+        "emission_count": 6,
+        "emission_share_percent": 50.0,
+        "issue_volume_native": 4550000.0,
+        "issue_volume_byn": 13641725.0,
+        "issue_share_percent": 73.18,
+        "avg_issue_volume_native": 758333.33,
+        "avg_issue_volume_byn": 2273620.83,
+        "avg_percent_rate": 4.78,
+        "min_percent_rate": 4.2,
+        "max_percent_rate": 5.5,
+        "issue_weighted_avg_percent_rate": 4.72,
+        "sold_volume_native": 682110.0,
+        "sold_volume_byn": 2050763.72,
+        "sold_share_of_issue_percent": 14.99
+      },
+      {
+        "currency": "BYN",
+        "currency_label": "Белорусский рубль",
+        "issuer_count": 6,
+        "emission_count": 6,
+        "emission_share_percent": 50.0,
+        "issue_volume_native": 5000000.0,
+        "issue_volume_byn": 5000000.0,
+        "issue_share_percent": 26.82,
+        "avg_issue_volume_native": 833333.33,
+        "avg_issue_volume_byn": 833333.33,
+        "avg_percent_rate": 17.75,
+        "min_percent_rate": 14.5,
+        "max_percent_rate": 20.0,
+        "issue_weighted_avg_percent_rate": 17.09,
+        "sold_volume_native": 3539930.0,
+        "sold_volume_byn": 3539930.0,
+        "sold_share_of_issue_percent": 70.8
+      }
+    ],
+    "circulation_terms": {
+      "overall": [
+        {
+          "term_bucket": "under_1",
+          "label": "до 1 года",
+          "emission_count": 0
+        },
+        {
+          "term_bucket": "1_2",
+          "label": "1–2 года",
+          "emission_count": 1
+        },
+        {
+          "term_bucket": "2_3",
+          "label": "2–3 года",
+          "emission_count": 5
+        },
+        {
+          "term_bucket": "3_4",
+          "label": "3–4 года",
+          "emission_count": 2
+        },
+        {
+          "term_bucket": "4_5",
+          "label": "4–5 лет",
+          "emission_count": 3
+        },
+        {
+          "term_bucket": "over_5",
+          "label": "5 лет и более",
+          "emission_count": 1
+        }
+      ],
+      "by_platform": [
+        {
+          "platform": "finstore",
+          "platform_label": "Finstore",
+          "emission_count": 6,
+          "buckets": [
+            {
+              "term_bucket": "1_2",
+              "label": "1–2 года",
+              "emission_count": 1
+            },
+            {
+              "term_bucket": "2_3",
+              "label": "2–3 года",
+              "emission_count": 2
+            },
+            {
+              "term_bucket": "4_5",
+              "label": "4–5 лет",
+              "emission_count": 2
+            },
+            {
+              "term_bucket": "over_5",
+              "label": "5 лет и более",
+              "emission_count": 1
+            }
+          ]
+        },
+        {
+          "platform": "bynex",
+          "platform_label": "Bynex",
+          "emission_count": 5,
+          "buckets": [
+            {
+              "term_bucket": "2_3",
+              "label": "2–3 года",
+              "emission_count": 2
+            },
+            {
+              "term_bucket": "3_4",
+              "label": "3–4 года",
+              "emission_count": 2
+            },
+            {
+              "term_bucket": "4_5",
+              "label": "4–5 лет",
+              "emission_count": 1
+            }
+          ]
+        },
+        {
+          "platform": "fainex",
+          "platform_label": "Fainex",
+          "emission_count": 1,
+          "buckets": [
+            {
+              "term_bucket": "2_3",
+              "label": "2–3 года",
+              "emission_count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tokens": [
+      {
+        "emission_uuid": "001be155",
+        "emission_name": "LSO5BYN31",
+        "company_uuid": "d97dfa39",
+        "company_name": "Лизинговая организация",
+        "industry": "лизинг",
+        "platform": "bynex",
+        "currency": "BYN",
+        "status_now": "SOLD_OUT",
+        "percent_rate": 18.0,
+        "token_price": 10.0,
+        "total_tokens": 15000,
+        "issue_volume_native": 150000.0,
+        "issue_volume_byn": 150000.0,
+        "issue_fx_rate": 1,
+        "issue_fx_rate_date": null,
+        "selling_start_date": "2026-11-02",
+        "selling_end_date": "2028-11-02",
+        "emission_stop_date": "2031-04-30",
+        "circulation_months": 53,
+        "term_bucket": "4_5",
+        "sold_units_in_month": 15000,
+        "sold_volume_native": 150000.0,
+        "sold_volume_byn": 150000.0,
+        "sold_share_of_issue_percent": 100.0,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "83c0a060",
+        "emission_name": "MLB4USD29",
+        "company_uuid": "951381a5",
+        "company_name": "МОНЛИБОН",
+        "industry": "торговля",
+        "platform": "bynex",
+        "currency": "USD",
+        "status_now": "SOLD_OUT",
+        "percent_rate": 5.0,
+        "token_price": 10.0,
+        "total_tokens": 30000,
+        "issue_volume_native": 300000.0,
+        "issue_volume_byn": 883800.0,
+        "issue_fx_rate": 2.946,
+        "issue_fx_rate_date": "2026-11-02",
+        "selling_start_date": "2026-11-02",
+        "selling_end_date": "2027-11-03",
+        "emission_stop_date": "2029-11-01",
+        "circulation_months": 36,
+        "term_bucket": "3_4",
+        "sold_units_in_month": 30000,
+        "sold_volume_native": 300000.0,
+        "sold_volume_byn": 901950.0,
+        "sold_share_of_issue_percent": 100.0,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "банковская гарантия",
+        "qualification_level": "unqualified"
+      },
+      {
+        "emission_uuid": "5733f53f",
+        "emission_name": "FINPROFIT_(BYN_923)",
+        "company_uuid": "913ae7c5",
+        "company_name": "Финпрофит",
+        "industry": "лизинг",
+        "platform": "finstore",
+        "currency": "BYN",
+        "status_now": "SELL_ENDED",
+        "percent_rate": 17.5,
+        "token_price": 1000.0,
+        "total_tokens": 1000,
+        "issue_volume_native": 1000000.0,
+        "issue_volume_byn": 1000000.0,
+        "issue_fx_rate": 1,
+        "issue_fx_rate_date": null,
+        "selling_start_date": "2026-11-03",
+        "selling_end_date": "2026-11-02",
+        "emission_stop_date": "2031-11-09",
+        "circulation_months": 60,
+        "term_bucket": "over_5",
+        "sold_units_in_month": 407,
+        "sold_volume_native": 407000.0,
+        "sold_volume_byn": 407000.0,
+        "sold_share_of_issue_percent": 40.7,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "ffda831b",
+        "emission_name": "SBLLIZING_(USD_926)",
+        "company_uuid": "ad9128f9",
+        "company_name": "СБЛ-Лизинг",
+        "industry": "лизинг",
+        "platform": "finstore",
+        "currency": "USD",
+        "status_now": "SELL_SUSPENDED",
+        "percent_rate": 4.2,
+        "token_price": 10.0,
+        "total_tokens": 50000,
+        "issue_volume_native": 500000.0,
+        "issue_volume_byn": 1488950.0,
+        "issue_fx_rate": 2.9779,
+        "issue_fx_rate_date": "2026-11-04",
+        "selling_start_date": "2026-11-04",
+        "selling_end_date": "2027-11-05",
+        "emission_stop_date": "2028-05-02",
+        "circulation_months": 17,
+        "term_bucket": "1_2",
+        "sold_units_in_month": 10,
+        "sold_volume_native": 100.0,
+        "sold_volume_byn": 300.65,
+        "sold_share_of_issue_percent": 0.02,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "неустойка",
+        "qualification_level": "unqualified"
+      },
+      {
+        "emission_uuid": "8933faf3",
+        "emission_name": "LLS12BYN28",
+        "company_uuid": "17458ae8",
+        "company_name": "Лайт Лизинг",
+        "industry": "лизинг",
+        "platform": "bynex",
+        "currency": "BYN",
+        "status_now": "SELL_ENDED",
+        "percent_rate": 14.5,
+        "token_price": 10.0,
+        "total_tokens": 150000,
+        "issue_volume_native": 1500000.0,
+        "issue_volume_byn": 1500000.0,
+        "issue_fx_rate": 1,
+        "issue_fx_rate_date": null,
+        "selling_start_date": "2026-11-06",
+        "selling_end_date": "2027-11-10",
+        "emission_stop_date": "2028-11-06",
+        "circulation_months": 24,
+        "term_bucket": "2_3",
+        "sold_units_in_month": 69963,
+        "sold_volume_native": 699630.0,
+        "sold_volume_byn": 699630.0,
+        "sold_share_of_issue_percent": 46.64,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "d0d4bf9d",
+        "emission_name": "EASYGETFINANCE_(BYN_927)",
+        "company_uuid": "36297d9a",
+        "company_name": "ИзиГет Финанс",
+        "industry": "МФО",
+        "platform": "finstore",
+        "currency": "BYN",
+        "status_now": "SOLD_OUT",
+        "percent_rate": 18.5,
+        "token_price": 20.0,
+        "total_tokens": 50000,
+        "issue_volume_native": 1000000.0,
+        "issue_volume_byn": 1000000.0,
+        "issue_fx_rate": 1,
+        "issue_fx_rate_date": null,
+        "selling_start_date": "2026-11-09",
+        "selling_end_date": "2027-11-15",
+        "emission_stop_date": "2028-11-08",
+        "circulation_months": 24,
+        "term_bucket": "2_3",
+        "sold_units_in_month": 46665,
+        "sold_volume_native": 933300.0,
+        "sold_volume_byn": 933300.0,
+        "sold_share_of_issue_percent": 93.33,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "d2af5095",
+        "emission_name": "YOWHEELS_(BYN_929)",
+        "company_uuid": "5361709e",
+        "company_name": "Ювилс Лизинг",
+        "industry": "лизинг",
+        "platform": "finstore",
+        "currency": "BYN",
+        "status_now": "SOLD_OUT",
+        "percent_rate": 18.0,
+        "token_price": 10.0,
+        "total_tokens": 100000,
+        "issue_volume_native": 1000000.0,
+        "issue_volume_byn": 1000000.0,
+        "issue_fx_rate": 1,
+        "issue_fx_rate_date": null,
+        "selling_start_date": "2026-11-12",
+        "selling_end_date": "2027-11-20",
+        "emission_stop_date": "2031-09-11",
+        "circulation_months": 58,
+        "term_bucket": "4_5",
+        "sold_units_in_month": 100000,
+        "sold_volume_native": 1000000.0,
+        "sold_volume_byn": 1000000.0,
+        "sold_share_of_issue_percent": 100.0,
+        "sales_observed": true,
+        "sold_out_tail_units": 3323,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "a2a59f17",
+        "emission_name": "ASTRALSNG_(USD_903)",
+        "company_uuid": "3c409ead",
+        "company_name": "Астра‑Лизинг",
+        "industry": "лизинг",
+        "platform": "finstore",
+        "currency": "USD",
+        "status_now": "SELL_IN_PROGRESS",
+        "percent_rate": 5.5,
+        "token_price": 20.0,
+        "total_tokens": 25000,
+        "issue_volume_native": 500000.0,
+        "issue_volume_byn": 1501300.0,
+        "issue_fx_rate": 3.0026,
+        "issue_fx_rate_date": "2026-11-13",
+        "selling_start_date": "2026-11-13",
+        "selling_end_date": "2027-12-13",
+        "emission_stop_date": "2030-11-19",
+        "circulation_months": 48,
+        "term_bucket": "4_5",
+        "sold_units_in_month": 6418,
+        "sold_volume_native": 128360.0,
+        "sold_volume_byn": 385914.34,
+        "sold_share_of_issue_percent": 25.67,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "38c857dd",
+        "emission_name": "SPFINANCE.BYN.2026.03",
+        "company_uuid": "7053e4d2",
+        "company_name": "СелектПромФинанс",
+        "industry": "МФО",
+        "platform": "fainex",
+        "currency": "BYN",
+        "status_now": "SOLD_OUT",
+        "percent_rate": 20.0,
+        "token_price": 50.0,
+        "total_tokens": 7000,
+        "issue_volume_native": 350000.0,
+        "issue_volume_byn": 350000.0,
+        "issue_fx_rate": 1,
+        "issue_fx_rate_date": null,
+        "selling_start_date": "2026-11-13",
+        "selling_end_date": "2027-11-12",
+        "emission_stop_date": "2028-11-12",
+        "circulation_months": 24,
+        "term_bucket": "2_3",
+        "sold_units_in_month": 7000,
+        "sold_volume_native": 350000.0,
+        "sold_volume_byn": 350000.0,
+        "sold_share_of_issue_percent": 100.0,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "4aed8e11",
+        "emission_name": "ALS9USD28",
+        "company_uuid": "f241c45f",
+        "company_name": "А-Лизинг",
+        "industry": "лизинг",
+        "platform": "bynex",
+        "currency": "USD",
+        "status_now": "SELL_ENDED",
+        "percent_rate": 4.5,
+        "token_price": 10.0,
+        "total_tokens": 25000,
+        "issue_volume_native": 250000.0,
+        "issue_volume_byn": 748575.0,
+        "issue_fx_rate": 2.9943,
+        "issue_fx_rate_date": "2026-11-20",
+        "selling_start_date": "2026-11-20",
+        "selling_end_date": "2027-11-23",
+        "emission_stop_date": "2028-11-22",
+        "circulation_months": 24,
+        "term_bucket": "2_3",
+        "sold_units_in_month": 25000,
+        "sold_volume_native": 250000.0,
+        "sold_volume_byn": 751625.0,
+        "sold_share_of_issue_percent": 100.0,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "54fd142b",
+        "emission_name": "BDAM3USD29",
+        "company_uuid": "6b15ef50",
+        "company_name": "Брокерский дом Атлант-М",
+        "industry": "аренда недвижимости",
+        "platform": "bynex",
+        "currency": "USD",
+        "status_now": "SELL_IN_PROGRESS",
+        "percent_rate": 5.0,
+        "token_price": 50.0,
+        "total_tokens": 20000,
+        "issue_volume_native": 1000000.0,
+        "issue_volume_byn": 3006100.0,
+        "issue_fx_rate": 3.0061,
+        "issue_fx_rate_date": "2026-11-27",
+        "selling_start_date": "2026-11-27",
+        "selling_end_date": "2027-12-28",
+        "emission_stop_date": "2029-11-29",
+        "circulation_months": 36,
+        "term_bucket": "3_4",
+        "sold_units_in_month": 73,
+        "sold_volume_native": 3650.0,
+        "sold_volume_byn": 10973.73,
+        "sold_share_of_issue_percent": 0.37,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      },
+      {
+        "emission_uuid": "57e22cf1",
+        "emission_name": "EUROTM_(USD_931)",
+        "company_uuid": "7b860c81",
+        "company_name": "Евротайм",
+        "industry": "лизинг",
+        "platform": "finstore",
+        "currency": "USD",
+        "status_now": "SELL_IN_PROGRESS",
+        "percent_rate": 4.5,
+        "token_price": 20.0,
+        "total_tokens": 100000,
+        "issue_volume_native": 2000000.0,
+        "issue_volume_byn": 6013000.0,
+        "issue_fx_rate": 3.0065,
+        "issue_fx_rate_date": "2026-11-30",
+        "selling_start_date": "2026-11-30",
+        "selling_end_date": "2027-12-30",
+        "emission_stop_date": "2029-11-14",
+        "circulation_months": 35,
+        "term_bucket": "2_3",
+        "sold_units_in_month": 0,
+        "sold_volume_native": 0.0,
+        "sold_volume_byn": 0.0,
+        "sold_share_of_issue_percent": 0.0,
+        "sales_observed": true,
+        "sold_out_tail_units": 0,
+        "is_buyback": true,
+        "provision_type": "нет",
+        "qualification_level": "qualified"
+      }
+    ]
+  },
+  "primary_market": {
+    "totals": {
+      "sold_volume_byn": 13334306.63,
+      "emissions_with_sales": 32,
+      "issuers_with_sales": 23,
+      "untracked_emission_count": 0
+    },
+    "by_launch": {
+      "new_in_month": {
+        "emissions_with_sales": 11,
+        "sold_volume_byn": 5590693.72,
+        "share_percent": 41.93
+      },
+      "launched_earlier": {
+        "emissions_with_sales": 21,
+        "sold_volume_byn": 7743612.91,
+        "share_percent": 58.07
+      }
+    },
+    "by_platform": [
+      {
+        "platform": "finstore",
+        "platform_label": "Finstore",
+        "emissions_with_sales": 16,
+        "issuers_with_sales": 12,
+        "sold_volume_byn": 7524137.12,
+        "share_percent": 56.43
+      },
+      {
+        "platform": "bynex",
+        "platform_label": "Bynex",
+        "emissions_with_sales": 8,
+        "issuers_with_sales": 6,
+        "sold_volume_byn": 4435535.1,
+        "share_percent": 33.26
+      },
+      {
+        "platform": "whitebird",
+        "platform_label": "Whitebird",
+        "emissions_with_sales": 3,
+        "issuers_with_sales": 3,
+        "sold_volume_byn": 744048.62,
+        "share_percent": 5.58
+      },
+      {
+        "platform": "fainex",
+        "platform_label": "Fainex",
+        "emissions_with_sales": 5,
+        "issuers_with_sales": 4,
+        "sold_volume_byn": 630585.79,
+        "share_percent": 4.73
+      }
+    ],
+    "by_currency": [
+      {
+        "currency": "USD",
+        "currency_label": "Доллар США",
+        "emissions_with_sales": 16,
+        "sold_volume_native": 2607300.0,
+        "sold_volume_byn": 7838847.45,
+        "share_percent": 58.79
+      },
+      {
+        "currency": "BYN",
+        "currency_label": "Белорусский рубль",
+        "emissions_with_sales": 11,
+        "sold_volume_native": 4544980.0,
+        "sold_volume_byn": 4544980.0,
+        "share_percent": 34.08
+      },
+      {
+        "currency": "EUR",
+        "currency_label": "Евро",
+        "emissions_with_sales": 4,
+        "sold_volume_native": 283250.0,
+        "sold_volume_byn": 933450.38,
+        "share_percent": 7.0
+      },
+      {
+        "currency": "RUB",
+        "currency_label": "Российский рубль",
+        "emissions_with_sales": 1,
+        "sold_volume_native": 464000.0,
+        "sold_volume_byn": 17028.8,
+        "share_percent": 0.13
+      }
+    ],
+    "top_emissions": [
+      {
+        "emission_uuid": "9f22d237",
+        "emission_name": "SBLLIZING_(USD_920)",
+        "company_name": "СБЛ-Лизинг",
+        "platform": "finstore",
+        "currency": "USD",
+        "launched_in_month": false,
+        "sold_units": 84846,
+        "sold_volume_native": 848460.0,
+        "sold_volume_byn": 2550894.99
+      },
+      {
+        "emission_uuid": "0deec527",
+        "emission_name": "ALS8USD28",
+        "company_name": "А-Лизинг",
+        "platform": "bynex",
+        "currency": "USD",
+        "launched_in_month": false,
+        "sold_units": 40724,
+        "sold_volume_native": 407240.0,
+        "sold_volume_byn": 1224367.06
+      },
+      {
+        "emission_uuid": "d2af5095",
+        "emission_name": "YOWHEELS_(BYN_929)",
+        "company_name": "Ювилс Лизинг",
+        "platform": "finstore",
+        "currency": "BYN",
+        "launched_in_month": true,
+        "sold_units": 100000,
+        "sold_volume_native": 1000000.0,
+        "sold_volume_byn": 1000000.0
+      },
+      {
+        "emission_uuid": "d0d4bf9d",
+        "emission_name": "EASYGETFINANCE_(BYN_927)",
+        "company_name": "ИзиГет Финанс",
+        "platform": "finstore",
+        "currency": "BYN",
+        "launched_in_month": true,
+        "sold_units": 46665,
+        "sold_volume_native": 933300.0,
+        "sold_volume_byn": 933300.0
+      },
+      {
+        "emission_uuid": "83c0a060",
+        "emission_name": "MLB4USD29",
+        "company_name": "МОНЛИБОН",
+        "platform": "bynex",
+        "currency": "USD",
+        "launched_in_month": true,
+        "sold_units": 30000,
+        "sold_volume_native": 300000.0,
+        "sold_volume_byn": 901950.0
+      },
+      {
+        "emission_uuid": "4aed8e11",
+        "emission_name": "ALS9USD28",
+        "company_name": "А-Лизинг",
+        "platform": "bynex",
+        "currency": "USD",
+        "launched_in_month": true,
+        "sold_units": 25000,
+        "sold_volume_native": 250000.0,
+        "sold_volume_byn": 751625.0
+      },
+      {
+        "emission_uuid": "8933faf3",
+        "emission_name": "LLS12BYN28",
+        "company_name": "Лайт Лизинг",
+        "platform": "bynex",
+        "currency": "BYN",
+        "launched_in_month": true,
+        "sold_units": 69963,
+        "sold_volume_native": 699630.0,
+        "sold_volume_byn": 699630.0
+      },
+      {
+        "emission_uuid": "f3e74d47",
+        "emission_name": "AKTL8EUR28",
+        "company_name": "Активлизинг",
+        "platform": "bynex",
+        "currency": "EUR",
+        "launched_in_month": false,
+        "sold_units": 20633,
+        "sold_volume_native": 206330.0,
+        "sold_volume_byn": 679960.52
+      },
+      {
+        "emission_uuid": "a15bce3c",
+        "emission_name": "TMK_(USD_762)",
+        "company_name": "Туровский молочный комбинат",
+        "platform": "finstore",
+        "currency": "USD",
+        "launched_in_month": false,
+        "sold_units": 10227,
+        "sold_volume_native": 204540.0,
+        "sold_volume_byn": 614949.51
+      },
+      {
+        "emission_uuid": "ee917a2d",
+        "emission_name": "BLZ-USD2603",
+        "company_name": "Управляющая компания холдинга \"БЕЛАЗ-ХОЛДИНГ\"",
+        "platform": "whitebird",
+        "currency": "USD",
+        "launched_in_month": false,
+        "sold_units": 4061,
+        "sold_volume_native": 203050.0,
+        "sold_volume_byn": 610469.83
+      }
+    ],
+    "sold_out_adjustments": [
+      {
+        "emission_uuid": "19d7b806",
+        "emission_name": "OZERCOASIST_(BYN_908)",
+        "platform": "finstore",
+        "tail_units": 79,
+        "tail_volume_byn": 3950.0,
+        "attributed_at": "2026-11-19T20:39:09.877346+03:00"
+      },
+      {
+        "emission_uuid": "9f22d237",
+        "emission_name": "SBLLIZING_(USD_920)",
+        "platform": "finstore",
+        "tail_units": 286,
+        "tail_volume_byn": 8598.59,
+        "attributed_at": "2026-11-05T11:26:13.242240+03:00"
+      },
+      {
+        "emission_uuid": "c7364881",
+        "emission_name": "EUROTM_(USD_876)",
+        "platform": "finstore",
+        "tail_units": 4044,
+        "tail_volume_byn": 121582.86,
+        "attributed_at": "2026-11-11T11:52:09.850459+03:00"
+      },
+      {
+        "emission_uuid": "c9836ea5",
+        "emission_name": "SMART_(EUR_872)",
+        "platform": "finstore",
+        "tail_units": 113,
+        "tail_volume_byn": 7447.83,
+        "attributed_at": "2026-11-10T13:13:13.856644+03:00"
+      },
+      {
+        "emission_uuid": "d2af5095",
+        "emission_name": "YOWHEELS_(BYN_929)",
+        "platform": "finstore",
+        "tail_units": 3323,
+        "tail_volume_byn": 33230.0,
+        "attributed_at": "2026-11-16T16:00:26.081186+03:00"
+      },
+      {
+        "emission_uuid": "d60e6b16",
+        "emission_name": "STATLSNG_(USD_839)",
+        "platform": "finstore",
+        "tail_units": 4,
+        "tail_volume_byn": 240.52,
+        "attributed_at": "2026-11-05T09:26:13.095653+03:00"
+      }
+    ],
+    "untracked_emissions": []
+  },
+  "market_snapshot": {
+    "as_of": "2026-12-01",
+    "launched_to_date": {
+      "emission_count": 359,
+      "issuer_count": 86,
+      "issue_volume_byn": 616087145.0,
+      "placed_volume_byn": 479464299.85,
+      "placed_share_of_issue_percent": 77.82,
+      "untracked_emission_count": 0
+    },
+    "in_circulation": {
+      "emission_count": 313,
+      "issuer_count": 81,
+      "issue_volume_byn": 574163455.0,
+      "placed_volume_byn": 440479035.42,
+      "by_platform": [
+        {
+          "platform": "finstore",
+          "platform_label": "Finstore",
+          "emission_count": 155,
+          "issuer_count": 52,
+          "issue_volume_byn": 256875997.5,
+          "placed_volume_byn": 198869671.25,
+          "placed_share_percent": 45.15
+        },
+        {
+          "platform": "bynex",
+          "platform_label": "Bynex",
+          "emission_count": 79,
+          "issuer_count": 24,
+          "issue_volume_byn": 177921450.0,
+          "placed_volume_byn": 152953533.05,
+          "placed_share_percent": 34.72
+        },
+        {
+          "platform": "fainex",
+          "platform_label": "Fainex",
+          "emission_count": 74,
+          "issuer_count": 23,
+          "issue_volume_byn": 62700257.5,
+          "placed_volume_byn": 43643084.36,
+          "placed_share_percent": 9.91
+        },
+        {
+          "platform": "whitebird",
+          "platform_label": "Whitebird",
+          "emission_count": 5,
+          "issuer_count": 5,
+          "issue_volume_byn": 76665750.0,
+          "placed_volume_byn": 45012746.77,
+          "placed_share_percent": 10.22
+        }
+      ],
+      "by_currency": [
+        {
+          "currency": "USD",
+          "currency_label": "Доллар США",
+          "emission_count": 152,
+          "issue_volume_native": 128960000.0,
+          "issue_volume_byn": 387718240.0,
+          "placed_volume_native": 95096680.0,
+          "placed_volume_byn": 285908168.42,
+          "placed_share_percent": 64.91
+        },
+        {
+          "currency": "BYN",
+          "currency_label": "Белорусский рубль",
+          "emission_count": 129,
+          "issue_volume_native": 128544000.0,
+          "issue_volume_byn": 128544000.0,
+          "placed_volume_native": 106342410.0,
+          "placed_volume_byn": 106342410.0,
+          "placed_share_percent": 24.14
+        },
+        {
+          "currency": "EUR",
+          "currency_label": "Евро",
+          "emission_count": 26,
+          "issue_volume_native": 14730000.0,
+          "issue_volume_byn": 48542715.0,
+          "placed_volume_native": 13043700.0,
+          "placed_volume_byn": 42985513.35,
+          "placed_share_percent": 9.76
+        },
+        {
+          "currency": "RUB",
+          "currency_label": "Российский рубль",
+          "emission_count": 6,
+          "issue_volume_native": 255000000.0,
+          "issue_volume_byn": 9358500.0,
+          "placed_volume_native": 142859500.0,
+          "placed_volume_byn": 5242943.65,
+          "placed_share_percent": 1.19
+        }
+      ]
+    }
+  },
+  "maturities": {
+    "totals": {
+      "ended_emission_count": 6,
+      "planned_count": 1,
+      "early_redemption_count": 5,
+      "issuer_count": 4,
+      "issue_volume_byn": 5984150.0,
+      "placed_volume_byn": 5567674.55
+    },
+    "emissions": [
+      {
+        "emission_uuid": "ff236440",
+        "emission_name": "HEL1EUR28",
+        "company_name": "ЗВЕЗДА СТОЛИЦЫ",
+        "platform": "bynex",
+        "currency": "EUR",
+        "end_kind": "early_redemption",
+        "end_date": "2026-11-06",
+        "emission_stop_date": "2028-08-24",
+        "finished_at": "2026-11-06",
+        "selling_start_date": "2025-09-24",
+        "issue_volume_byn": 3295500.0,
+        "placed_volume_byn": 2933324.55
+      },
+      {
+        "emission_uuid": "b31b529e",
+        "emission_name": "RBSFIN.BYN.2025.01",
+        "company_name": "РБС Финанс",
+        "platform": "fainex",
+        "currency": "BYN",
+        "end_kind": "early_redemption",
+        "end_date": "2026-11-06",
+        "emission_stop_date": "2028-03-09",
+        "finished_at": "2026-11-06",
+        "selling_start_date": "2025-03-28",
+        "issue_volume_byn": 500000.0,
+        "placed_volume_byn": 500000.0
+      },
+      {
+        "emission_uuid": "6f0d5e04",
+        "emission_name": "RBSFIN.BYN.2025.02",
+        "company_name": "РБС Финанс",
+        "platform": "fainex",
+        "currency": "BYN",
+        "end_kind": "early_redemption",
+        "end_date": "2026-11-06",
+        "emission_stop_date": "2028-05-09",
+        "finished_at": "2026-11-06",
+        "selling_start_date": "2025-05-07",
+        "issue_volume_byn": 300000.0,
+        "placed_volume_byn": 300000.0
+      },
+      {
+        "emission_uuid": "4c81c13f",
+        "emission_name": "RBSFIN.BYN.2025.03",
+        "company_name": "РБС Финанс",
+        "platform": "fainex",
+        "currency": "BYN",
+        "end_kind": "early_redemption",
+        "end_date": "2026-11-06",
+        "emission_stop_date": "2028-06-09",
+        "finished_at": "2026-11-06",
+        "selling_start_date": "2025-06-10",
+        "issue_volume_byn": 300000.0,
+        "placed_volume_byn": 300000.0
+      },
+      {
+        "emission_uuid": "3c2f0ee8",
+        "emission_name": "SWISS.EUR.2024.06",
+        "company_name": "Свисс Лизинг",
+        "platform": "fainex",
+        "currency": "EUR",
+        "end_kind": "planned",
+        "end_date": "2026-11-14",
+        "emission_stop_date": "2026-11-14",
+        "finished_at": null,
+        "selling_start_date": "2024-09-10",
+        "issue_volume_byn": 988650.0,
+        "placed_volume_byn": 988650.0
+      },
+      {
+        "emission_uuid": "d6ee447f",
+        "emission_name": "EASYGET.BYN.2025.02",
+        "company_name": "ИзиГет Финанс",
+        "platform": "fainex",
+        "currency": "BYN",
+        "end_kind": "early_redemption",
+        "end_date": "2026-11-26",
+        "emission_stop_date": "2027-10-09",
+        "finished_at": "2026-11-26",
+        "selling_start_date": "2025-10-31",
+        "issue_volume_byn": 600000.0,
+        "placed_volume_byn": 545700.0
+      }
+    ]
+  },
+  "secondary_market": {
+    "coverage": {
+      "status": "full",
+      "observed_from": "2026-11-01",
+      "covered_days": 30
+    },
+    "totals": {
+      "offer_count": 1035,
+      "sell_count": 979,
+      "buy_count": 56,
+      "other_count": 0,
+      "tokens_with_offers": 160,
+      "issuers_with_offers": 47,
+      "platforms_with_offers": 2,
+      "offers_on_new_emissions": 21,
+      "offers_on_earlier_emissions": 1014,
+      "proposed_volume_byn": 2686424.87
+    },
+    "daily_stats": {
+      "calendar_days": 30,
+      "covered_days": 30,
+      "active_days": 28,
+      "avg_offers_per_covered_day": 34.5,
+      "avg_offers_per_active_day": 36.96,
+      "median_offers_per_covered_day": 14.5,
+      "max_offers_per_day": 240,
+      "max_offer_dates": [
+        "2026-11-26"
+      ]
+    },
+    "by_operation": [
+      {
+        "operation_type": "sell",
+        "label": "продажа",
+        "offer_count": 979,
+        "share_percent": 94.59,
+        "proposed_token_count": 101548,
+        "proposed_volume_byn": 2617750.06
+      },
+      {
+        "operation_type": "buy",
+        "label": "покупка",
+        "offer_count": 56,
+        "share_percent": 5.41,
+        "proposed_token_count": 4196,
+        "proposed_volume_byn": 68674.8
+      }
+    ],
+    "by_currency": [
+      {
+        "currency": "BYN",
+        "currency_label": "Белорусский рубль",
+        "offer_count": 713,
+        "share_percent": 68.89,
+        "operations": [
+          {
+            "operation_type": "sell",
+            "label": "продажа",
+            "offer_count": 665,
+            "share_inside_percent": 93.27
+          },
+          {
+            "operation_type": "buy",
+            "label": "покупка",
+            "offer_count": 48,
+            "share_inside_percent": 6.73
+          }
+        ],
+        "proposed_volume_native": 1824895.41,
+        "proposed_volume_byn": 1824895.41
+      },
+      {
+        "currency": "USD",
+        "currency_label": "Доллар США",
+        "offer_count": 293,
+        "share_percent": 28.31,
+        "operations": [
+          {
+            "operation_type": "sell",
+            "label": "продажа",
+            "offer_count": 288,
+            "share_inside_percent": 98.29
+          },
+          {
+            "operation_type": "buy",
+            "label": "покупка",
+            "offer_count": 5,
+            "share_inside_percent": 1.71
+          }
+        ],
+        "proposed_volume_native": 221415.34,
+        "proposed_volume_byn": 665685.22
+      },
+      {
+        "currency": "EUR",
+        "currency_label": "Евро",
+        "offer_count": 28,
+        "share_percent": 2.71,
+        "operations": [
+          {
+            "operation_type": "sell",
+            "label": "продажа",
+            "offer_count": 25,
+            "share_inside_percent": 89.29
+          },
+          {
+            "operation_type": "buy",
+            "label": "покупка",
+            "offer_count": 3,
+            "share_inside_percent": 10.71
+          }
+        ],
+        "proposed_volume_native": 48068.65,
+        "proposed_volume_byn": 158410.24
+      },
+      {
+        "currency": "RUB",
+        "currency_label": "Российский рубль",
+        "offer_count": 1,
+        "share_percent": 0.1,
+        "operations": [
+          {
+            "operation_type": "sell",
+            "label": "продажа",
+            "offer_count": 1,
+            "share_inside_percent": 100.0
+          },
+          {
+            "operation_type": "buy",
+            "label": "покупка",
+            "offer_count": 0,
+            "share_inside_percent": 0.0
+          }
+        ],
+        "proposed_volume_native": 1020000.0,
+        "proposed_volume_byn": 37434.0
+      }
+    ],
+    "by_platform": [
+      {
+        "platform": "finstore",
+        "platform_label": "Finstore",
+        "offer_count": 606,
+        "share_percent": 58.55,
+        "operations": [
+          {
+            "operation_type": "sell",
+            "label": "продажа",
+            "offer_count": 586,
+            "share_inside_percent": 96.7
+          },
+          {
+            "operation_type": "buy",
+            "label": "покупка",
+            "offer_count": 20,
+            "share_inside_percent": 3.3
+          }
+        ],
+        "currencies": [
+          {
+            "currency": "BYN",
+            "offer_count": 376,
+            "share_inside_platform_percent": 62.05,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 360,
+                "share_inside_percent": 95.74
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 16,
+                "share_inside_percent": 4.26
+              }
+            ]
+          },
+          {
+            "currency": "USD",
+            "offer_count": 211,
+            "share_inside_platform_percent": 34.82,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 209,
+                "share_inside_percent": 99.05
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 2,
+                "share_inside_percent": 0.95
+              }
+            ]
+          },
+          {
+            "currency": "EUR",
+            "offer_count": 18,
+            "share_inside_platform_percent": 2.97,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 16,
+                "share_inside_percent": 88.89
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 2,
+                "share_inside_percent": 11.11
+              }
+            ]
+          },
+          {
+            "currency": "RUB",
+            "offer_count": 1,
+            "share_inside_platform_percent": 0.17,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 1,
+                "share_inside_percent": 100.0
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 0,
+                "share_inside_percent": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "platform": "fainex",
+        "platform_label": "Fainex",
+        "offer_count": 429,
+        "share_percent": 41.45,
+        "operations": [
+          {
+            "operation_type": "sell",
+            "label": "продажа",
+            "offer_count": 393,
+            "share_inside_percent": 91.61
+          },
+          {
+            "operation_type": "buy",
+            "label": "покупка",
+            "offer_count": 36,
+            "share_inside_percent": 8.39
+          }
+        ],
+        "currencies": [
+          {
+            "currency": "BYN",
+            "offer_count": 337,
+            "share_inside_platform_percent": 78.55,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 305,
+                "share_inside_percent": 90.5
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 32,
+                "share_inside_percent": 9.5
+              }
+            ]
+          },
+          {
+            "currency": "USD",
+            "offer_count": 82,
+            "share_inside_platform_percent": 19.11,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 79,
+                "share_inside_percent": 96.34
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 3,
+                "share_inside_percent": 3.66
+              }
+            ]
+          },
+          {
+            "currency": "EUR",
+            "offer_count": 10,
+            "share_inside_platform_percent": 2.33,
+            "operations": [
+              {
+                "operation_type": "sell",
+                "label": "продажа",
+                "offer_count": 9,
+                "share_inside_percent": 90.0
+              },
+              {
+                "operation_type": "buy",
+                "label": "покупка",
+                "offer_count": 1,
+                "share_inside_percent": 10.0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-11-01",
+        "offer_count": 5,
+        "sell_count": 5,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-02",
+        "offer_count": 12,
+        "sell_count": 8,
+        "buy_count": 4
+      },
+      {
+        "date": "2026-11-03",
+        "offer_count": 17,
+        "sell_count": 17,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-04",
+        "offer_count": 7,
+        "sell_count": 7,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-05",
+        "offer_count": 15,
+        "sell_count": 14,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-06",
+        "offer_count": 13,
+        "sell_count": 11,
+        "buy_count": 2
+      },
+      {
+        "date": "2026-11-07",
+        "offer_count": 7,
+        "sell_count": 6,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-08",
+        "offer_count": 5,
+        "sell_count": 5,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-09",
+        "offer_count": 10,
+        "sell_count": 10,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-10",
+        "offer_count": 1,
+        "sell_count": 0,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-11",
+        "offer_count": 0,
+        "sell_count": 0,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-12",
+        "offer_count": 0,
+        "sell_count": 0,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-13",
+        "offer_count": 33,
+        "sell_count": 28,
+        "buy_count": 5
+      },
+      {
+        "date": "2026-11-14",
+        "offer_count": 30,
+        "sell_count": 29,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-15",
+        "offer_count": 21,
+        "sell_count": 19,
+        "buy_count": 2
+      },
+      {
+        "date": "2026-11-16",
+        "offer_count": 25,
+        "sell_count": 23,
+        "buy_count": 2
+      },
+      {
+        "date": "2026-11-17",
+        "offer_count": 21,
+        "sell_count": 20,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-18",
+        "offer_count": 17,
+        "sell_count": 17,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-19",
+        "offer_count": 14,
+        "sell_count": 14,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-20",
+        "offer_count": 63,
+        "sell_count": 61,
+        "buy_count": 2
+      },
+      {
+        "date": "2026-11-21",
+        "offer_count": 7,
+        "sell_count": 7,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-22",
+        "offer_count": 6,
+        "sell_count": 5,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-23",
+        "offer_count": 8,
+        "sell_count": 8,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-24",
+        "offer_count": 12,
+        "sell_count": 12,
+        "buy_count": 0
+      },
+      {
+        "date": "2026-11-25",
+        "offer_count": 19,
+        "sell_count": 18,
+        "buy_count": 1
+      },
+      {
+        "date": "2026-11-26",
+        "offer_count": 240,
+        "sell_count": 230,
+        "buy_count": 10
+      },
+      {
+        "date": "2026-11-27",
+        "offer_count": 140,
+        "sell_count": 137,
+        "buy_count": 3
+      },
+      {
+        "date": "2026-11-28",
+        "offer_count": 103,
+        "sell_count": 94,
+        "buy_count": 9
+      },
+      {
+        "date": "2026-11-29",
+        "offer_count": 82,
+        "sell_count": 79,
+        "buy_count": 3
+      },
+      {
+        "date": "2026-11-30",
+        "offer_count": 102,
+        "sell_count": 95,
+        "buy_count": 7
+      }
+    ],
+    "top_tokens": [
+      {
+        "emission_uuid": "525e93f4",
+        "emission_name": "YOWHEELS.BYN.2026.04",
+        "company_name": "Ювилс Лизинг",
+        "platform": "fainex",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 39,
+        "sell_count": 33,
+        "buy_count": 6
+      },
+      {
+        "emission_uuid": "b46f4c1f",
+        "emission_name": "EUROLOMBARD_(BYN_898)",
+        "company_name": "ЕвроЛомбард",
+        "platform": "finstore",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 31,
+        "sell_count": 30,
+        "buy_count": 1
+      },
+      {
+        "emission_uuid": "1138536d",
+        "emission_name": "CAPITAL_(BYN_924)",
+        "company_name": "Кэпитал Лизинг",
+        "platform": "finstore",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 30,
+        "sell_count": 30,
+        "buy_count": 0
+      },
+      {
+        "emission_uuid": "45d7f89f",
+        "emission_name": "FINPROFIT.BYN.2024.01",
+        "company_name": "Финпрофит",
+        "platform": "fainex",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 27,
+        "sell_count": 24,
+        "buy_count": 3
+      },
+      {
+        "emission_uuid": "e92b1fe4",
+        "emission_name": "GURMINA.BYN.2026.04",
+        "company_name": "Гурмина-ПРО",
+        "platform": "fainex",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 26,
+        "sell_count": 26,
+        "buy_count": 0
+      },
+      {
+        "emission_uuid": "b8bde0c9",
+        "emission_name": "EASYGETFINANCE_(BYN_888)",
+        "company_name": "ИзиГет Финанс",
+        "platform": "finstore",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 25,
+        "sell_count": 24,
+        "buy_count": 1
+      },
+      {
+        "emission_uuid": "8e8bda8c",
+        "emission_name": "EUROLOMB.BYN.2025.03",
+        "company_name": "ЕвроЛомбард",
+        "platform": "fainex",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 23,
+        "sell_count": 17,
+        "buy_count": 6
+      },
+      {
+        "emission_uuid": "eae65d3b",
+        "emission_name": "FAVORIT_(USD_740)",
+        "company_name": "ФаворитЛизинг",
+        "platform": "finstore",
+        "currency": "USD",
+        "launched_in_month": false,
+        "offer_count": 20,
+        "sell_count": 20,
+        "buy_count": 0
+      },
+      {
+        "emission_uuid": "d6ee447f",
+        "emission_name": "EASYGET.BYN.2025.02",
+        "company_name": "ИзиГет Финанс",
+        "platform": "fainex",
+        "currency": "BYN",
+        "launched_in_month": false,
+        "offer_count": 18,
+        "sell_count": 18,
+        "buy_count": 0
+      },
+      {
+        "emission_uuid": "1916a141",
+        "emission_name": "GURMINA_(USD_785)",
+        "company_name": "Гурмина-ПРО",
+        "platform": "finstore",
+        "currency": "USD",
+        "launched_in_month": false,
+        "offer_count": 17,
+        "sell_count": 17,
+        "buy_count": 0
+      }
+    ]
+  }
+}
