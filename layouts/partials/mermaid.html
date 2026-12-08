@@ -1,13 +1,12 @@
 {{- if .Page.Store.Get "hasMermaid" -}}
   {{- /* Hand-drawn diagram look. Pele has no handDrawn mode and ignores Mermaid's
         `look` directive, so the style is layered on top of its class names from
-        static/css/input.css: a hatched fill instead of solid node surfaces and
-        displacement filters that roughen contours and connectors. Labels are not
-        filtered and stay crisp. The ids below are a contract with that CSS.
+        static/css/input.css and assets/js/diagrams.js: hatched fills instead of
+        solid surfaces and effects that roughen contours and connectors. Labels
+        are not affected and stay crisp. The ids below are a shared contract.
 
-        Connectors: the whole edge group shares one of the filters, sized from
-        the viewport, because a straight connector has a zero-height bounding box
-        and the browser drops filtered elements when their region collapses.
+        The loader copies the line effect into each diagram SVG so its region
+        follows the diagram viewport rather than this zero-size SVG.
         Nodes: the second displaced copy is clipped to a band around the contour
         so the hatching stays single. Pele positions nodes with a transform, so
         same-size shapes would sample identical noise; three seeds cycled by CSS

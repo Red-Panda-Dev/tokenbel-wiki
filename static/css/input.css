@@ -130,14 +130,7 @@
    sparse, lighter and crossing at the opposite angle, so a node reads as
    separate from its backdrop. */
 .mermaid-figure .pele-cluster > rect {
-    fill: url(#pele-hachure-group);
-    filter: url(#pele-sketch-line);
-}
-
-/* Filter the whole connector group: a straight connector has a zero-height
-   bounding box and would vanish under an element-level filter. */
-.mermaid-figure .pele-edges {
-    filter: url(#pele-sketch-line);
+fill: url(#pele-hachure-group);
 }
 
 .article-content li {

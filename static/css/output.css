@@ -1374,10 +1374,6 @@
 }
 .mermaid-figure .pele-cluster > rect {
   fill: url(#pele-hachure-group);
-  filter: url(#pele-sketch-line);
-}
-.mermaid-figure .pele-edges {
-  filter: url(#pele-sketch-line);
 }
 .article-content li {
   margin-top: 0;
