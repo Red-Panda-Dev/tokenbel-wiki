@@ -1,5 +1,9 @@
 # Knowledge Bundle Update Log
 
+## 2026-12-09
+
+* Updated the Hugo pin to 0.172.0 for both the [Docker build](build-system/makefile.md) and the [native build](build-system/build-script.md).
+
 ## 2026-12-01
 
 * Updated the Hugo pin to 0.171.0 for both the [Docker build](build-system/makefile.md) and the [native build](build-system/build-script.md).
