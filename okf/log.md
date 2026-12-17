@@ -3,6 +3,7 @@
 ## 2026-12-17
 
 * Updated the Hugo pin to 0.172.3 for both the [Docker build](build-system/makefile.md) and the [native build](build-system/build-script.md).
+* Bumped JS dependencies to latest: `tailwindcss` 4.3.3 → 4.3.5, `@tailwindcss/cli` 4.3.2 → 4.3.5, `wrangler` 4.118.0 → 4.175.0, and the [native build](build-system/build-script.md) Node.js pin 24.18.1 → 24.24.0 (`@tailwindcss/typography` 0.5.20 and `pele` 1.13.0 were already latest). Regenerated committed CSS via [Tailwind build](build-system/tailwind-build.md); validated with `make check` on Hugo 0.172.3 and a `wrangler dev` smoke test (dotfile assets, charsets, Link headers, markdown negotiation all intact).
 
 ## 2026-12-09
 

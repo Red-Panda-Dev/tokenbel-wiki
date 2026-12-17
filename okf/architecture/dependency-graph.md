@@ -95,9 +95,9 @@ description: Component dependencies and architectural boundaries in TokenBel Wik
 
 ### Pinned Dependencies
 - **Hugo**: 0.172.3 (single edition) — both Docker and native
-- **Node.js**: 24.18.1 (Cloudflare build only)
-- **@tailwindcss/cli**: 4.3.2
-- **wrangler**: 4.118.0
+- **Node.js**: 24.24.0 (Cloudflare build only)
+- **@tailwindcss/cli**: 4.3.5
+- **wrangler**: 4.175.0
 - **Python**: 3.11+ (Media Publishing only)
 - **boto3**: 1.34-2.0 (R2 client)
 - **Pillow**: 10-13 (image validation)

@@ -51,7 +51,7 @@ Evidence anchors: `hugo.yaml`, `wrangler.toml`, `build.sh`, `Makefile`, `layouts
 
 - Responsibility: Reproducible generation of `public/` from the Content, Presentation, and Configuration layers. Two alternative front-ends for two environments.
 - Code locations: `Makefile` (Docker/local path and CSS regeneration), `build.sh` (pinned Cloudflare path), `package.json` (Tailwind CLI and Wrangler scripts), `tests/` (validation scripts).
-- Entry points: `make css-build` / `make dev` / `make build` / `make check` (Docker, `ghcr.io/gohugoio/hugo:v0.172.3`); `./build.sh` (native pinned Hugo 0.172.3 + Node 24.18.1, Linux x86_64 only); `make cloudflare-build` / `make deploy` wrap the package scripts.
+- Entry points: `make css-build` / `make dev` / `make build` / `make check` (Docker, `ghcr.io/gohugoio/hugo:v0.172.3`); `./build.sh` (native pinned Hugo 0.172.3 + Node 24.24.0, Linux x86_64 only); `make cloudflare-build` / `make deploy` wrap the package scripts.
 - Depends on: Content, Presentation, Site Configuration layers (consumes them as Hugo inputs).
 - Must not depend on: The Media Publishing Toolchain — Hugo never invokes `wiki-media`; media is already rewritten into `content/` before any build. Extended Hugo features and unpinned tools are disallowed (`build.sh` pins and checksum-verifies all binaries).
 - Owns: The `public/` artifact, `resources/`, `.cache/` (all build outputs, git-ignored per `.gitignore`).
@@ -205,7 +205,7 @@ Evidence:
 
 - Rule: Cloudflare builds use pinned, checksum-verified tooling and run only on Linux x86_64.
 - Rationale: Reproducible production builds.
-- Enforcement / Signals: `build.sh` (`require_linux_x64`, SHA-256 checks, pinned Hugo 0.172.3 / Node 24.18.1 / Wrangler 4.118.0 via `package.json`); `docs/deployment.md`.
+- Enforcement / Signals: `build.sh` (`require_linux_x64`, SHA-256 checks, pinned Hugo 0.172.3 / Node 24.24.0 / Wrangler 4.175.0 via `package.json`); `docs/deployment.md`.
 
 - Rule: R2 media objects are content-addressed and immutable — never overwrite mismatched content, never delete, always verify remote SHA-256.
 - Rationale: Deduplication, durability, and safe re-publishing of Markdown.

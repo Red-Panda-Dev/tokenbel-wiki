@@ -10,10 +10,10 @@
     "deploy:dry-run": "wrangler deploy --dry-run"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.2",
+    "@tailwindcss/cli": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
     "pele": "1.13.0",
-    "tailwindcss": "4.3.3",
-    "wrangler": "4.118.0"
+    "tailwindcss": "4.3.5",
+    "wrangler": "4.175.0"
   }
 }

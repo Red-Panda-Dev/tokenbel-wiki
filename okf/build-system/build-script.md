@@ -28,12 +28,12 @@ require_linux_x64() {
 
 ```bash
 HUGO_VERSION="0.172.3"
-NODE_VERSION="24.18.1"
+NODE_VERSION="24.24.0"
 TZ="Europe/Amsterdam"
 ```
 
 **Hugo**: 0.172.3 (single edition; the extended build was removed in v0.170.0)
-**Node.js**: 24.18.1 (LTS version matching Cloudflare environment)
+**Node.js**: 24.24.0 (LTS version matching Cloudflare environment)
 **Timezone**: Europe/Amsterdam (matches production timezone)
 
 ## Directory Configuration
@@ -51,7 +51,7 @@ NODE_DIR="${TOOLS_DIR}/node-v${NODE_VERSION}-linux-x64"
 
 **Binary locations:**
 - `.cache/tools/hugo-0.172.3/hugo` — Hugo binary
-- `.cache/tools/node-v24.18.1-linux-x64/` — Node.js installation
+- `.cache/tools/node-v24.24.0-linux-x64/` — Node.js installation
 
 ## Logging
 
@@ -108,7 +108,7 @@ install_hugo() {
 
 ### install_node_if_required()
 
-Downloads and installs Node.js 24.18.1:
+Downloads and installs Node.js 24.24.0:
 
 ```bash
 install_node_if_required() {
@@ -184,7 +184,7 @@ log_versions() {
 **Output**:
 ```
 [build] Hugo: hugo v0.172.3-… linux/amd64 BuildDate=… VendorInfo=gohugoio
-[build] Node.js: v24.18.1
+[build] Node.js: v24.24.0
 [build] npm: 10.8.2
 [build] TZ: Europe/Amsterdam
 ```

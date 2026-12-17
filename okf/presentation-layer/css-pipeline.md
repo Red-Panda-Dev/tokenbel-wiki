@@ -143,9 +143,9 @@ File: `package.json`
 ```json
 {
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.2",
+    "@tailwindcss/cli": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.5"
   }
 }
 ```

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 HUGO_VERSION="0.172.3"
-NODE_VERSION="24.18.1"
+NODE_VERSION="24.24.0"
 TZ="Europe/Amsterdam"
 HUGO_CACHEDIR="${PWD}/.cache/hugo"
 TOOLS_DIR="${PWD}/.cache/tools"

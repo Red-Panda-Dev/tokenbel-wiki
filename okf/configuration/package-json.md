@@ -23,10 +23,10 @@ File: `package.json` — Node.js project configuration for the build toolchain.
     "deploy:dry-run": "wrangler deploy --dry-run"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.2",
+    "@tailwindcss/cli": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
-    "tailwindcss": "4.3.3",
-    "wrangler": "4.118.0"
+    "tailwindcss": "4.3.5",
+    "wrangler": "4.175.0"
   }
 }
 ```
@@ -139,10 +139,10 @@ File: `package.json` — Node.js project configuration for the build toolchain.
 
 ```json
 "devDependencies": {
-  "@tailwindcss/cli": "4.3.2",
+  "@tailwindcss/cli": "4.3.5",
   "@tailwindcss/typography": "0.5.20",
-  "tailwindcss": "4.3.3",
-  "wrangler": "4.118.0"
+  "tailwindcss": "4.3.5",
+  "wrangler": "4.175.0"
 }
 ```
 
@@ -150,9 +150,9 @@ File: `package.json` — Node.js project configuration for the build toolchain.
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `@tailwindcss/cli` | 4.3.2 | Tailwind CSS CLI for compilation |
+| `@tailwindcss/cli` | 4.3.5 | Tailwind CSS CLI for compilation |
 | `@tailwindcss/typography` | 0.5.20 | Typography plugin for prose styling |
-| `tailwindcss` | 4.3.3 | Tailwind CSS library |
+| `tailwindcss` | 4.3.5 | Tailwind CSS library |
 
 **Pinned versions:** Ensure reproducible CSS builds across environments.
 
@@ -160,7 +160,7 @@ File: `package.json` — Node.js project configuration for the build toolchain.
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `wrangler` | 4.118.0 | Cloudflare Workers CLI for deployment |
+| `wrangler` | 4.175.0 | Cloudflare Workers CLI for deployment |
 
 **Pinned version:** Matches Cloudflare's recommended version for Workers Builds.
 

@@ -162,17 +162,17 @@ File: `package.json`
 ```json
 {
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.2",
+    "@tailwindcss/cli": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.5"
   }
 }
 ```
 
 **Pinned versions:**
-- `@tailwindcss/cli`: 4.3.2 — Tailwind CSS CLI
+- `@tailwindcss/cli`: 4.3.5 — Tailwind CSS CLI
 - `@tailwindcss/typography`: 0.5.20 — Typography plugin
-- `tailwindcss`: 4.3.3 — Tailwind CSS library
+- `tailwindcss`: 4.3.5 — Tailwind CSS library
 
 ## Relationships
 
