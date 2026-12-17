@@ -161,7 +161,13 @@ weight: 7
 
 При наведении на элементы графиков появляются подсказки с датами, длительностью и суммами.
 
-[![Детали облигации](https://cdn-wiki.tokenbel.info/wiki/assets/images/177/1fbf467e2126bdd1.webp)](https://cdn-wiki.tokenbel.info/wiki/assets/images/177/1fbf467e2126bdd1.webp)
+```mermaid
+flowchart LR
+    A["Основные условия облигации"] --> B["Расписание выплат"]
+    B --> C["Сумма выплаты на 1 облигацию"]
+    B --> D["Календарь событий"]
+    D --> E["Понимание прошлых и будущих периодов"]
+```
 
 ---
 
@@ -355,8 +361,6 @@ weight: 7
 ### Как блоки связаны
 
 Страница устроена так, чтобы сначала дать общий обзор облигации, затем раскрыть условия выплат и только после этого показать рыночную историю.
-
-[![Страница облигации](https://cdn-wiki.tokenbel.info/wiki/assets/images/178/c7d4309df409a625.webp)](https://cdn-wiki.tokenbel.info/wiki/assets/images/178/c7d4309df409a625.webp)
 
 ```mermaid
 flowchart TD
