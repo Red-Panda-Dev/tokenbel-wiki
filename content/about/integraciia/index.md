@@ -2,7 +2,7 @@
 title: "Интеграция"
 description: "Интеграция с TokenBel REST API: способы подключить приложения к сервису, получать данные и использовать стандартизированный программный интерфейс."
 date: "2025-11-15"
-lastmod: "2026-12-08"
+lastmod: "2026-12-18"
 draft: false
 weight: 3
 ---
@@ -67,6 +67,5 @@ npx @modelcontextprotocol/inspector https://mcp.tokenbel.dev/mcp
 - **Страница для браузера**: [mcp.tokenbel.dev](https://mcp.tokenbel.dev/) с инструкцией по подключению; путь `/mcp` обрабатывает только MCP-запросы
 - **Манифест сервера**: [mcp.tokenbel.dev/server.json](https://mcp.tokenbel.dev/server.json)
 - **Каталог сервисов для разработчиков**: [tokenbel.dev](https://tokenbel.dev/)
-- **Кэширование**: на уровне Cloudflare Workers KV (TTL 120–300с в зависимости от типа запроса)
 - **Ограничения**: рекомендуемый лимит — 50 запросов/минуту с IP
 - **CORS**: поддержка любых источников (`*`), методы `GET, POST, DELETE, OPTIONS`
