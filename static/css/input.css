@@ -56,6 +56,18 @@
     @apply mt-3 mb-2;
 }
 
+.heading-anchor {
+    @apply text-inherit no-underline transition-colors hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded;
+}
+
+.heading-anchor-text {
+    @apply text-black;
+}
+
+.heading-anchor-icon {
+    @apply ml-2 text-blue-600 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100;
+}
+
 .article-content p,
 .article-content figure,
 .article-content ul {

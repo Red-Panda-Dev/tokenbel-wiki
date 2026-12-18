@@ -1,0 +1,12 @@
+{{- /* render-heading hook: clickable headings with anchor links.
+     Wraps heading text in a self-referencing anchor link and adds a # indicator
+     visible on hover, so users can copy direct links to any section. */ -}}
+{{- $level := .Level -}}
+{{- $anchor := .Anchor -}}
+{{- $text := .Text -}}
+<h{{ $level }} id="{{ $anchor }}" class="group relative">
+  <a href="#{{ $anchor }}" class="heading-anchor" aria-label="Ссылка на раздел: {{ $text }}">
+    <span class="heading-anchor-text">{{ $text }}</span>
+    <span class="heading-anchor-icon" aria-hidden="true">#</span>
+  </a>
+</h{{ $level }}>
