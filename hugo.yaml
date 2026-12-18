@@ -13,7 +13,8 @@ ignoreFiles:
   - "AGENTS\\.md$"
 
 # Markdown-версии страниц (content negotiation: Accept: text/markdown → /path/index.md,
-# см. worker.js). HTML остаётся форматом по умолчанию.
+# см. worker.js) и RSS-ленты главной и разделов (шаблон — layouts/_default/rss.xml).
+# HTML остаётся форматом по умолчанию.
 mediaTypes:
   text/markdown:
     suffixes: ["md"]
@@ -23,9 +24,9 @@ outputFormats:
     baseName: index
     isPlainText: true
 outputs:
-  home: ["HTML", "Markdown"]
+  home: ["HTML", "Markdown", "RSS"]
   page: ["HTML", "Markdown"]
-  section: ["HTML", "Markdown"]
+  section: ["HTML", "Markdown", "RSS"]
   taxonomy: ["HTML", "Markdown"]
   term: ["HTML", "Markdown"]
 
