@@ -44,6 +44,8 @@ weight: 3
 - Графики плановых выплат, дивиденды, торговая статистика, отчётность компаний и новости
 - Официальные курсы валют НБРБ и курсорная пагинация для списков
 
+Помимо инструментов, сервер публикует MCP-ресурсы со схемами полей и контрактами ответов (`tokenbel://schemas/...`), шаблоны карточек сущностей и восемь готовых prompts-сценариев; их списки клиент получает через `resources/list`, `resources/templates/list` и `prompts/list`.
+
 Как пользоваться сервером, описано в руководстве [«AI-доступ к данным TokenBel»](/guides/kak-eto-rabotaet/ai-dostup-k-dannym-tokenbel/).
 
 Для подключения в **Claude Desktop** добавьте в конфигурацию:
@@ -70,5 +72,5 @@ npx @modelcontextprotocol/inspector https://mcp.tokenbel.dev/mcp
 - **Страница для браузера**: [mcp.tokenbel.dev](https://mcp.tokenbel.dev/) с инструкцией по подключению; путь `/mcp` обрабатывает только MCP-запросы
 - **Манифест сервера**: [mcp.tokenbel.dev/server.json](https://mcp.tokenbel.dev/server.json)
 - **Каталог сервисов для разработчиков**: [tokenbel.dev](https://tokenbel.dev/)
-- **Ограничения**: рекомендуемый лимит — 50 запросов/минуту с IP
-- **CORS**: поддержка любых источников (`*`), методы `GET, POST, DELETE, OPTIONS`
+- **Ограничения**: на стороне Cloudflare WAF действует ограничение частоты — порядка 100 запросов/минуту с IP
+- **CORS**: заголовки отдаются для источников `https://mcp.tokenbel.dev`, `https://tokenbel.info` и `https://dashboard.tokenbel.info`, для остальных подставляется `https://mcp.tokenbel.dev`; методы `GET, POST, DELETE, OPTIONS`, заголовки `Content-Type, mcp-session-id, mcp-protocol-version, mcp-method, Accept`
