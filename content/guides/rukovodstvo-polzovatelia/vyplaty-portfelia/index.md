@@ -2,7 +2,7 @@
 title: "Выплаты портфеля"
 description: "Вкладка «Выплаты» портфеля TokenBel: расписание будущих поступлений — процентные выплаты и погашения по месяцам, диаграмма и таблица с итогами дохода."
 date: "2026-08-09"
-lastmod: "2026-08-09"
+lastmod: "2026-12-18"
 draft: false
 ---
 
@@ -32,6 +32,10 @@ flowchart TD
     E --> G[Просмотр дат и сумм]
     F --> H[Решение о реинвестировании]
     G --> H
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C,D,E,F,G,H gold
 ```
 
 [![Главный вид вкладки «Выплаты»: панель выбора периода, переключатель группировки и столбчатая диаграмма поступлений по месяцам](https://cdn-wiki.tokenbel.info/wiki/media/images/74/7481787ca947b95c545a5ab457e92ead48176f9f177e90578ef4d997969f9553.png)](https://cdn-wiki.tokenbel.info/wiki/media/images/74/7481787ca947b95c545a5ab457e92ead48176f9f177e90578ef4d997969f9553.png)
@@ -151,6 +155,10 @@ flowchart TD
 flowchart TD
     A[Месяц + итог дохода] --> B[Дата + итог дохода за день]
     B --> C[Отдельное событие выплаты]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C gold
 ```
 
 1. **Строка месяца:** название месяца и год, рядом — итог процентного дохода за этот месяц в основной валюте. Итог зелёным цветом, если за месяц есть доход.
@@ -206,6 +214,10 @@ flowchart LR
     F[Курсы валют] --> B
     D --> G[Кнопка экспорта в Excel]
     E --> G
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A,C,F violet
+    class B,D,E,G gold
 ```
 
 - Выбранный период определяет, какие месяцы показаны и на диаграмме, и в таблице.

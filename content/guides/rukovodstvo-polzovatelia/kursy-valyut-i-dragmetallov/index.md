@@ -2,7 +2,7 @@
 title: "Курсы валют и драгметаллов"
 description: "Курсы валют и драгметаллов в BYN: графики за период с SMA и уровнями. Конструктор индекса драгметаллов: доли металлов, ребалансировка, модельный портфель."
 date: "2026-08-09"
-lastmod: "2026-09-20"
+lastmod: "2026-12-18"
 draft: false
 ---
 
@@ -51,6 +51,10 @@ flowchart TD
     B --> D[Включаю слои и уровни]
     C --> E[Графики обновляются]
     D --> E
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C,D,E gold
 ```
 
 [![Страница «Курсы валют и драгметаллов»: открыта панель «Фильтры» со всеми настройками — период, группировка, диапазон дат, слои и уровни](https://cdn-wiki.tokenbel.info/wiki/media/images/eb/eb588750a05e1cb12d7b8c6a83f07cb1296e805c51f4f257f42561f9d6545cea.png)](https://cdn-wiki.tokenbel.info/wiki/media/images/eb/eb588750a05e1cb12d7b8c6a83f07cb1296e805c51f4f257f42561f9d6545cea.png)
@@ -274,6 +278,10 @@ flowchart TD
     C --> D[Задаю стартовую сумму и допуск]
     D --> E[Смотрю индекс, доли и вклад металлов]
     D --> F[Смотрю модельный портфель в граммах]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C,D,E,F gold
 ```
 
 Каждое изменение настроек мгновенно пересчитывает все блоки результатов: график индекса, график фактических долей, блок вклада в изменение и таблицы модельного портфеля.
@@ -411,6 +419,10 @@ flowchart TD
     B --> D[Шесть графиков обновляются одинаково]
     C --> D
     D --> E[Полоски изменения показывают итог по каждому активу]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C,D,E gold
 ```
 
 Нижняя часть: конструктор индекса живёт по своим правилам. Его собственные настройки — состав и веса металлов, дата старта, ребалансировка, стартовая сумма, допуск и режим продаж — определяют все блоки результатов: график индекса, график фактических долей, блок вклада в изменение и таблицы модельного портфеля. Все блоки всегда согласованы между собой, потому что считаются по одному и тому же составу, датам и ценам.
@@ -419,6 +431,10 @@ flowchart TD
 flowchart TD
     D[Настройки конструктора] --> E[Индекс, доли и вклады металлов]
     D --> F[Модельный портфель в целых граммах]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class D violet
+    class E,F gold
 ```
 
 ---

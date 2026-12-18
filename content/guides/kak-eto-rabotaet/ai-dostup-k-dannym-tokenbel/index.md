@@ -2,7 +2,7 @@
 title: "AI-доступ к данным TokenBel"
 description: "Как подключить MCP-сервер TokenBel, найти бумаги по ISIN, тикеру или названию и получить условия выпуска, график выплат, отчётность и статистику."
 date: "2026-06-26"
-lastmod: "2026-12-08"
+lastmod: "2026-12-18"
 draft: false
 weight: 14
 ---
@@ -40,6 +40,10 @@ flowchart TD
     select --> card["Карточка инструмента"]
     card --> details["График выплат или статистика"]
     details --> answer(["Ответ ассистента"])
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class question violet
+    class search,select,card,details,answer gold
 ```
 
 Например, для вопроса об облигации ассистент ищет ISIN через `entity_resolve`, открывает карточку через `bond_get_by_uuid` и, если нужны плановые даты, запрашивает `instrument_payment_schedule_list`. Если найдено несколько выпусков, уточните, какой вам нужен.
@@ -75,6 +79,10 @@ flowchart TD
     company["Компания"] -.-> token["Токены"]
     company -.-> issuer["Эмитент"]
     issuer --> listed["Акции и облигации"]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class company violet
+    class token,issuer,listed gold
 ```
 
 - **Открыть карточку:** `company_get_by_uuid` показывает название, УНП и отрасль компании; `issuer_get_by_uuid` — данные эмитента и связь с компанией, если она есть. Оба инструмента доступны и для неактивных записей. Список `company_list` показывает активные компании, а не эмитентов.

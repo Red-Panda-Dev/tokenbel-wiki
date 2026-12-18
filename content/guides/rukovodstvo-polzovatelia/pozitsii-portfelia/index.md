@@ -2,7 +2,7 @@
 title: "Позиции портфеля"
 description: "Вкладка «Позиции» портфеля TokenBel: состав активов, текущая стоимость и накопленный доход, фильтры, группировка, видимость колонок и операции с позициями."
 date: "2026-08-09"
-lastmod: "2026-08-16"
+lastmod: "2026-12-18"
 draft: false
 ---
 
@@ -94,6 +94,10 @@ flowchart TD
     E --> H
     F --> H
     G --> H
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A,C violet
+    class B,D,E,F,G,H gold
 ```
 
 ---
@@ -329,6 +333,10 @@ flowchart LR
     H[Кнопка Добавить операцию] --> B
     B --> I[Архивный раздел]
     I --> G
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A,C,D,E,H violet
+    class B,F,G,I gold
 ```
 
 - Выбор основной валюты и режима группировки меняет вид основной таблицы.

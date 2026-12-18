@@ -2,7 +2,7 @@
 title: "Аналитика портфеля"
 description: "Вкладка «Аналитика» портфеля TokenBel: сводные таблицы диверсификации по валютам, компаниям и срокам, индекс HHI и равномерность долей."
 date: "2026-08-09"
-lastmod: "2026-08-16"
+lastmod: "2026-12-18"
 draft: false
 ---
 
@@ -26,6 +26,10 @@ flowchart TD
     C --> D[Сводные таблицы диверсификации]
     D --> E[Оценка баланса: HHI и равномерность]
     E --> F[Решение: добавить позиции или перебалансировать]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C,D,E,F gold
 ```
 
 [![Главный вид вкладки «Аналитика»: обзор портфеля и сводные таблицы диверсификации](https://cdn-wiki.tokenbel.info/wiki/media/images/17/17d3abc413e2bd873372db75085a5a839fc755abf7ac8d1a8ab3281a01d2970a.png)](https://cdn-wiki.tokenbel.info/wiki/media/images/17/17d3abc413e2bd873372db75085a5a839fc755abf7ac8d1a8ab3281a01d2970a.png)
@@ -190,6 +194,10 @@ flowchart LR
     B --> C[Сумма и доля каждой валюты]
     C --> D[Цветовая подсветка долей]
     C --> E[Коэффициент равномерности]
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A violet
+    class B,C,D,E gold
 ```
 
 Кнопка «Скачать Excel» рядом с заголовком выгружает эту таблицу в отдельный файл Excel.
@@ -438,6 +446,10 @@ flowchart LR
     I --> L
     J --> L
     K --> L
+    classDef violet stroke:#9773A6,stroke-width:2px,color:#333
+    classDef gold stroke:#D6B656,stroke-width:2px,color:#333
+    class A,C violet
+    class B,D,E,F,G,H,I,J,K,L gold
 ```
 
 - Выбор основной валюты и курсы НБРБ определяют, в каких деньгах показаны все суммы и доли.
