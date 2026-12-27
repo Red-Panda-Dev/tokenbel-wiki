@@ -6,7 +6,7 @@ TokenBel Wiki is deployed as a **Cloudflare Worker with Static Assets**. It is n
 
 | Tool                | Version                                   | Purpose                                  |
 | ------------------- | ----------------------------------------- | ---------------------------------------- |
-| Hugo                | `0.172.3` (Linux x86_64 release; single edition since v0.170.0 dropped the extended build) | Static-site build                        |
+| Hugo                | `0.173.2` (Linux x86_64 release; single edition since v0.170.0 dropped the extended build) | Static-site build                        |
 | Node.js             | `24.24.0`                                 | Runs npm, Tailwind CSS CLI, and Wrangler |
 | Tailwind CSS        | `4.3.5`                                   | Tailwind CSS core dependency             |
 | Tailwind CLI        | `4.3.5`                                   | CLI compiler for committed static CSS    |

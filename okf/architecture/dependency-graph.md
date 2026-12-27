@@ -94,7 +94,7 @@ description: Component dependencies and architectural boundaries in TokenBel Wik
 - **Linked**: Only `tailwind.min.css` is referenced in templates
 
 ### Pinned Dependencies
-- **Hugo**: 0.172.3 (single edition) — both Docker and native
+- **Hugo**: 0.173.2 (single edition) — both Docker and native
 - **Node.js**: 24.24.0 (Cloudflare build only)
 - **@tailwindcss/cli**: 4.3.5
 - **wrangler**: 4.175.0

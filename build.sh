@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HUGO_VERSION="0.172.3"
+HUGO_VERSION="0.173.2"
 NODE_VERSION="24.24.0"
 TZ="Europe/Amsterdam"
 HUGO_CACHEDIR="${PWD}/.cache/hugo"

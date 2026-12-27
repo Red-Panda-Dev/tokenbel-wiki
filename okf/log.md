@@ -1,5 +1,9 @@
 # Knowledge Bundle Update Log
 
+## 2026-12-27
+
+* Updated the Hugo pin to 0.173.2 for both the [Docker build](build-system/makefile.md) and the [native build](build-system/build-script.md); mirrored in [Architectural Invariants](architecture/invariants.md), [Dependency Graph](architecture/dependency-graph.md), [Staging Workflow](deployment/staging.md), and root [index.md](index.md). Validated with `./build.sh` and `make check` on Hugo 0.173.2 (SEO, pagination, Markdown, and Link-header checks all passed).
+
 ## 2026-12-17
 
 * Updated the Hugo pin to 0.172.3 for both the [Docker build](build-system/makefile.md) and the [native build](build-system/build-script.md).
