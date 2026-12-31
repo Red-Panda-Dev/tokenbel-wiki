@@ -52,11 +52,21 @@ def list_directories(content_root: Path) -> list[Path]:
     return sorted(path.parent for path in content_root.rglob("_index.md"))
 
 
+def is_draft(index_md: Path) -> bool:
+    text = index_md.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        return False
+    front_matter = text.split("---", 2)[1]
+    return re.search(r"(?m)^draft:\s*true\s*$", front_matter) is not None
+
+
 def direct_articles(directory: Path) -> list[Path]:
     return sorted(
         child
         for child in directory.iterdir()
-        if child.is_dir() and (child / "index.md").is_file()
+        if child.is_dir()
+        and (child / "index.md").is_file()
+        and not is_draft(child / "index.md")
     )
 
 

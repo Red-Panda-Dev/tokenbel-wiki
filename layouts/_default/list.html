@@ -1,10 +1,17 @@
 {{ define "main" }}
+  {{ $pages := .RegularPages.ByLastmod.Reverse }}
+  {{ $pager := .Paginate $pages }}
   <section class="page">
     {{ partial "breadcrumbs.html" . }}
     <header class="flex flex-col gap-2 border-b border-gray-300 pb-2">
       <h1 class="text-3xl font-bold tracking-tight text-black sm:text-4xl">{{ .Title }}</h1>
       {{ with .Description }}<p class="text-lg leading-relaxed text-gray-700">{{ . }}</p>{{ end }}
     </header>
+    {{ if and (.Param "showContent") .Content (eq $pager.PageNumber 1) }}
+      <div class="article-content">
+        {{ .Content }}
+      </div>
+    {{ end }}
     {{ with .Sections.ByWeight }}
       <ol class="grid gap-2">
         {{ range . }}
@@ -12,9 +19,7 @@
         {{ end }}
       </ol>
     {{ end }}
-    {{ $pages := .RegularPages.ByLastmod.Reverse }}
     {{ if $pages }}
-      {{ $pager := .Paginate $pages }}
       <ol class="grid gap-2">
         {{ range $pager.Pages }}
           <li>

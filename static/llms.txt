@@ -9,10 +9,11 @@
 ## Основные разделы
 
 - [Руководство пользователя](https://wiki.tokenbel.info/guides/rukovodstvo-polzovatelia/): инструкции по возможностям TokenBel, интерфейсу, данным, интеграциям и пользовательским сценариям.
+- [Как это работает](https://wiki.tokenbel.info/guides/kak-eto-rabotaet/): разбор страниц сервиса, финансовых данных и источников отчётности.
 - [Статистика рынка токенов Беларуси](https://wiki.tokenbel.info/statistics/statistika-rynka-tokenov-belarusi/): помесячная, годовая и сводная статистика рынка токенов Беларуси; данные по акциям и облигациям доступны в Dashboard.
-- [Новости](https://wiki.tokenbel.info/news/novosti/): обновления TokenBel, новые функции и существенные изменения сервиса.
-- [Политика и соглашения](https://wiki.tokenbel.info/policies/politika-i-soglasheniia/): правила, политики и пользовательские соглашения.
-- [О нас](https://wiki.tokenbel.info/about/o-nas/): сведения о проекте TokenBel, контакты и общая информация.
+- [Новости](https://wiki.tokenbel.info/news/): обновления TokenBel, новые функции и существенные изменения сервиса.
+- [Политика и соглашения](https://wiki.tokenbel.info/policies/): правила, политики и пользовательские соглашения.
+- [О нас](https://wiki.tokenbel.info/about/): сведения о проекте TokenBel, источники данных, контакты и общая информация.
 
 ## Навигация
 
