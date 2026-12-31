@@ -3,6 +3,8 @@
 {{ with .Description }}
 {{ . }}
 
+{{ end }}{{ if and (.Param "showContent") .RawContent }}
+{{ .RawContent }}
 {{ end }}{{ with .Sections.ByWeight }}
 
 ## Разделы
